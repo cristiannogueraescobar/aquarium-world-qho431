@@ -23,7 +23,7 @@ app.get('/zones/:slug', async (request, response) => {
     'SELECT * FROM zones WHERE slug = ?',
     [request.params.slug]
   );
-  
+
 app.get('/species/:slug', async (request, response) => {
   const animal = await get(
     `SELECT species.*, zones.name AS zone_name, zones.slug AS zone_slug,
@@ -43,6 +43,10 @@ app.get('/species/:slug', async (request, response) => {
   );
 
   response.render('zone', { zone, species });
+});
+
+app.get('/faq', (request, response) => {
+  response.render('faq');
 });
 
 app.listen(PORT, () => {
