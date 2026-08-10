@@ -4,7 +4,7 @@ import path from 'path';
 
 // target width in pixels for each folder
 const targets = [
-  { dir: 'public/images/species', width: 800 },
+  { dir: 'public/images/species', width: 1600 },
   { dir: 'public/images/zones', width: 1600 },
   { dir: 'public/images', width: 1600 }
 ];

@@ -8,41 +8,56 @@
         </title>
 </head>
 
-<body>
+<body class="zone-<%= animal.danger_level %>">
     <%- include('partials/header') %>
 
-        <main>
-            <p><a href="/zones/<%= animal.zone_slug %>">Back to <%= animal.zone_name %></a></p>
-
-            <h1>
-                <%= animal.common_name %>
-            </h1>
-            <p><em>
+        <div class="species-hero" style="background-image: url('/images/species/<%= animal.image %>')">
+            <div class="species-hero-text">
+                <p class="danger-badge">
+                    <%= animal.zone_name %> · Danger <%= animal.danger_level %> of 6
+                </p>
+                <h1>
+                    <%= animal.common_name %>
+                </h1>
+                <p class="scientific">
                     <%= animal.scientific_name %>
-                </em></p>
+                </p>
+            </div>
+        </div>
 
-            <img src="/images/species/<%= animal.image %>" alt="<%= animal.common_name %>">
-
-            <p>IUCN status: <%= animal.iucn_status %>
+        <main class="species-page">
+            <p class="iucn iucn-<%= animal.iucn_status %>">
+                <%= animal.iucn_status %>
             </p>
-            <p>
+
+            <p class="lead">
                 <%= animal.description %>
             </p>
 
-            <h2>What people fear</h2>
-            <p>
-                <%= animal.feared %>
-            </p>
+            <div class="fear-reality">
+                <section class="feared">
+                    <h2>What people fear</h2>
+                    <p>
+                        <%= animal.feared %>
+                    </p>
+                </section>
 
-            <h2>What is actually true</h2>
-            <p>
-                <%= animal.reality %>
-            </p>
+                <section class="reality">
+                    <h2>What is actually true</h2>
+                    <p>
+                        <%= animal.reality %>
+                    </p>
+                </section>
+            </div>
 
-            <h2>How we house it</h2>
-            <p>
-                <%= animal.habitat_note %>
-            </p>
+            <section class="habitat">
+                <h2>How we house it</h2>
+                <p>
+                    <%= animal.habitat_note %>
+                </p>
+            </section>
+
+            <p><a href="/zones/<%= animal.zone_slug %>">Back to <%= animal.zone_name %></a></p>
         </main>
 
         <%- include('partials/footer') %>
