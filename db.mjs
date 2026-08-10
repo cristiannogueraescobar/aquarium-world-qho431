@@ -22,4 +22,14 @@ export function get(sql, params = []) {
   });
 }
 
+// Run a statement that changes data and return the inserted row id
+export function run(sql, params = []) {
+  return new Promise((resolve, reject) => {
+    db.run(sql, params, function (error) {
+      if (error) reject(error);
+      else resolve(this.lastID);
+    });
+  });
+}
+
 export default db;

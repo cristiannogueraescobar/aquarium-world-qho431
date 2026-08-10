@@ -1,5 +1,5 @@
 import express from 'express';
-import { all, get } from './db.mjs';
+import { all, get, run } from './db.mjs';
 
 const app = express();
 const PORT = 5000;
@@ -8,6 +8,8 @@ app.set('views', './views');
 
 // Serve static assets (CSS, client-side JS, images) from /public
 app.use(express.static('public'));
+// Parse form submissions sent as URL-encoded data
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (request, response) => {
   response.render('home');
@@ -47,6 +49,22 @@ app.get('/species/:slug', async (request, response) => {
 
 app.get('/faq', (request, response) => {
   response.render('faq');
+});
+
+app.get('/contact', (request, response) => {
+  response.render('contact');
+});
+
+app.post('/contact', async (request, response) => {
+  const { name, email, subject, message } = request.body;
+
+  await run(
+    `INSERT INTO contact_messages (name, email, subject, message)
+     VALUES (?, ?, ?, ?)`,
+    [name, email, subject, message]
+  );
+
+  response.render('contact-sent', { name });
 });
 
 app.listen(PORT, () => {
