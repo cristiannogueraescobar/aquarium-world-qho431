@@ -1,0 +1,16 @@
+{
+  "name": "aquarium-world-qho431",
+  "version": "1.0.0",
+  "description": "Marketing website for a fictional indoor aquarium, built for QHO431 Web Technologies.",
+  "main": "index.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
