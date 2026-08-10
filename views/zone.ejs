@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>
+            <%= zone.name %> — Aquarium World
+        </title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main>
+            <p><a href="/zones">Back to all zones</a></p>
+
+            <h1>
+                <%= zone.name %>
+            </h1>
+            <p>Danger level <%= zone.danger_level %> of 6</p>
+            <p>
+                <%= zone.description %>
+            </p>
+
+            <h2>What lives here</h2>
+
+            <ul>
+                <% species.forEach(animal=> { %>
+                    <li>
+                        <img src="/images/species/<%= animal.image %>" alt="<%= animal.common_name %>">
+                        <h3>
+                            <%= animal.common_name %>
+                        </h3>
+                        <p><em>
+                                <%= animal.scientific_name %>
+                            </em></p>
+                        <p>
+                            <%= animal.summary %>
+                        </p>
+                    </li>
+                    <% }) %>
+            </ul>
+        </main>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>
