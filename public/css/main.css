@@ -1,3 +1,19 @@
+/* ==========================================================================
+   Aquarium World - main stylesheet
+   1. Variables
+   2. Base
+   3. Header and footer
+   4. Cards and grids
+   5. Zone pages
+   6. Species accordion
+   7. Species pages
+   8. IUCN status
+   9. Contact form
+   10. Narrow screens
+   ========================================================================== */
+
+/* 1. Variables ============================================================ */
+
 :root {
     /* Site palette */
     --sand: #f4f0e6;
@@ -16,6 +32,8 @@
     --zone-5: #2b3a7a;
     --zone-6: #241d3d;
 }
+
+/* 2. Base ================================================================= */
 
 * {
     box-sizing: border-box;
@@ -56,6 +74,19 @@ img {
     height: auto;
     display: block;
 }
+
+.scientific {
+    margin: 0 0 0.6rem;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+.lead {
+    font-size: 1.15rem;
+}
+
+/* 3. Header and footer ==================================================== */
 
 header {
     background: var(--turquoise-dark);
@@ -106,6 +137,8 @@ footer p {
     letter-spacing: 0.03em;
 }
 
+/* 4. Cards and grids ====================================================== */
+
 .card-grid {
     list-style: none;
     padding: 0;
@@ -126,6 +159,16 @@ footer p {
     padding: 1rem 1.1rem 1.3rem;
 }
 
+.danger-badge {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+}
+
+/* 5. Zone pages =========================================================== */
+
 .zone-card img {
     width: 100%;
     height: 11rem;
@@ -136,14 +179,6 @@ footer p {
     text-decoration: none;
     color: inherit;
     display: block;
-}
-
-.danger-badge {
-    margin: 0 0 0.4rem;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
 }
 
 .zone-card h2 {
@@ -233,9 +268,18 @@ footer p {
     margin: 0 auto;
 }
 
+.zone-header .danger-badge {
+    color: rgba(255, 255, 255, 0.85);
+}
+
 .zone-1 .zone-header {
     background: var(--zone-1);
     color: var(--ink);
+}
+
+/* Zone 1 is pale, so its badge keeps the dark text for contrast */
+.zone-1 .zone-header .danger-badge {
+    color: var(--ink-soft);
 }
 
 .zone-2 .zone-header {
@@ -258,29 +302,7 @@ footer p {
     background: var(--zone-6);
 }
 
-.species-card img {
-    width: 100%;
-    height: 10rem;
-    object-fit: cover;
-}
-
-.species-card a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-}
-
-.species-card h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.15rem;
-}
-
-.scientific {
-    margin: 0 0 0.6rem;
-    font-style: italic;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-}
+/* 6. Species accordion ==================================================== */
 
 .accordion {
     list-style: none;
@@ -300,10 +322,6 @@ footer p {
     background-size: cover;
     background-position: center;
     transition: flex 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.panel.is-open {
-    flex: 4;
 }
 
 /* Dark gradient so the text stays readable over the photograph */
@@ -333,6 +351,11 @@ footer p {
     display: flex;
     align-items: flex-end;
     font: inherit;
+}
+
+.panel-toggle:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -5px;
 }
 
 .panel-name {
@@ -366,12 +389,7 @@ footer p {
     font-weight: 600;
 }
 
-.panel-toggle:focus-visible {
-    outline: 3px solid white;
-    outline-offset: -5px;
-}
-
-/* On devices with a real pointer, open on hover as well as on click */
+/* On devices with a real pointer, panels open on hover as well as on click */
 @media (hover: hover) and (pointer: fine) {
     .accordion:hover .panel:not(:hover) {
         flex: 1;
@@ -391,6 +409,8 @@ footer p {
         pointer-events: auto;
     }
 }
+
+/* 7. Species pages ======================================================== */
 
 .species-hero {
     position: relative;
@@ -427,9 +447,57 @@ footer p {
     max-width: 44rem;
 }
 
-.lead {
-    font-size: 1.15rem;
+.fear-reality {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
 }
+
+.feared,
+.reality {
+    padding: 1.4rem 1.5rem;
+    border-radius: 6px;
+}
+
+.feared {
+    background: var(--ink);
+    color: var(--sand);
+}
+
+.reality {
+    background: white;
+    border: 1px solid var(--line);
+}
+
+.feared h2,
+.reality h2 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.feared p:last-child,
+.reality p:last-child {
+    margin-bottom: 0;
+}
+
+.habitat {
+    padding: 1.4rem 1.5rem;
+    border-left: 4px solid var(--turquoise);
+    background: rgba(31, 138, 149, 0.07);
+    margin-bottom: 2.5rem;
+}
+
+.habitat h2 {
+    font-size: 1.1rem;
+}
+
+.habitat p:last-child {
+    margin-bottom: 0;
+}
+
+/* 8. IUCN status ========================================================== */
 
 .iucn-wrap {
     position: relative;
@@ -468,7 +536,7 @@ footer p {
     transition: opacity 0.25s ease;
 }
 
-/* Show on keyboard focus and on click, everywhere */
+/* Shown on keyboard focus and on tap, everywhere */
 .iucn:focus-visible+.iucn-note,
 .iucn-wrap.is-open .iucn-note {
     opacity: 1;
@@ -511,10 +579,110 @@ footer p {
     background: #5c6670;
 }
 
-.zone-header .danger-badge {
-    color: rgba(255, 255, 255, 0.85);
+/* 9. Contact form ========================================================= */
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
 }
 
-.zone-1 .zone-header .danger-badge {
-    color: var(--ink-soft);
+form input,
+form select,
+form textarea {
+    width: 100%;
+    max-width: 30rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: 4px;
+    font: inherit;
+    background: white;
+}
+
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 1px;
+}
+
+form button {
+    padding: 0.7rem 1.6rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--turquoise-dark);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: var(--turquoise);
+}
+
+.field-error {
+    display: block;
+    margin-top: 0.3rem;
+    color: #a01b1b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+[aria-invalid="true"] {
+    border-color: #a01b1b;
+    border-width: 2px;
+}
+
+/* 10. Narrow screens ====================================================== */
+
+@media (max-width: 48rem) {
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    .species-hero {
+        min-height: 16rem;
+    }
+
+    .zone-header {
+        padding: 2rem 1.25rem;
+    }
+
+    /* The fear and reality blocks stack instead of sitting side by side */
+    .fear-reality {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* The accordion becomes a plain stack of cards: there is no hover on a
+       touch screen, and vertical space is cheap */
+    .accordion {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+    }
+
+    .panel {
+        flex: none;
+        min-height: 15rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .panel-toggle {
+        position: static;
+        width: auto;
+        padding: 1rem 1rem 0;
+        display: block;
+        cursor: default;
+    }
+
+    .panel-content {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        padding: 0 1rem 1.1rem;
+    }
 }
