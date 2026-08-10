@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>
+            <%= animal.common_name %> — Aquarium World
+        </title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main>
+            <p><a href="/zones/<%= animal.zone_slug %>">Back to <%= animal.zone_name %></a></p>
+
+            <h1>
+                <%= animal.common_name %>
+            </h1>
+            <p><em>
+                    <%= animal.scientific_name %>
+                </em></p>
+
+            <img src="/images/species/<%= animal.image %>" alt="<%= animal.common_name %>">
+
+            <p>IUCN status: <%= animal.iucn_status %>
+            </p>
+            <p>
+                <%= animal.description %>
+            </p>
+
+            <h2>What people fear</h2>
+            <p>
+                <%= animal.feared %>
+            </p>
+
+            <h2>What is actually true</h2>
+            <p>
+                <%= animal.reality %>
+            </p>
+
+            <h2>How we house it</h2>
+            <p>
+                <%= animal.habitat_note %>
+            </p>
+        </main>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>

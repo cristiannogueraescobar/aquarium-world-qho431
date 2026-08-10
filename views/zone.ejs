@@ -28,9 +28,9 @@
                 <% species.forEach(animal=> { %>
                     <li>
                         <img src="/images/species/<%= animal.image %>" alt="<%= animal.common_name %>">
-                        <h3>
-                            <%= animal.common_name %>
-                        </h3>
+                        <h3><a href="/species/<%= animal.slug %>">
+                                <%= animal.common_name %>
+                            </a></h3>
                         <p><em>
                                 <%= animal.scientific_name %>
                             </em></p>

@@ -23,6 +23,19 @@ app.get('/zones/:slug', async (request, response) => {
     'SELECT * FROM zones WHERE slug = ?',
     [request.params.slug]
   );
+  
+app.get('/species/:slug', async (request, response) => {
+  const animal = await get(
+    `SELECT species.*, zones.name AS zone_name, zones.slug AS zone_slug,
+            zones.danger_level
+     FROM species
+     JOIN zones ON species.zone_id = zones.id
+     WHERE species.slug = ?`,
+    [request.params.slug]
+  );
+
+  response.render('species', { animal });
+});
 
   const species = await all(
     'SELECT * FROM species WHERE zone_id = ? ORDER BY common_name',
