@@ -13,18 +13,21 @@
             <h1>Six zones</h1>
             <p>Each one more dangerous than the last.</p>
 
-            <ul>
+            <ul class="card-grid">
                 <% zones.forEach(zone=> { %>
-                    <li>
+                    <li class="card zone-card zone-<%= zone.danger_level %>">
                         <a href="/zones/<%= zone.slug %>">
-                            <h2>
-                                <%= zone.name %>
-                            </h2>
+                            <img src="/images/zones/<%= zone.image %>" alt="">
+                            <div class="card-body">
+                                <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
+                                <h2>
+                                    <%= zone.name %>
+                                </h2>
+                                <p>
+                                    <%= zone.tagline %>
+                                </p>
+                            </div>
                         </a>
-                        <p>Danger level <%= zone.danger_level %> of 6</p>
-                        <p>
-                            <%= zone.tagline %>
-                        </p>
                     </li>
                     <% }) %>
             </ul>
