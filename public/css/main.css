@@ -149,3 +149,71 @@ footer p {
 .zone-card h2 {
     font-size: 1.25rem;
 }
+
+.zone-1 .card-body {
+    border-top: 4px solid var(--zone-1);
+}
+
+.zone-2 .card-body {
+    border-top: 4px solid var(--zone-2);
+}
+
+.zone-3 .card-body {
+    border-top: 4px solid var(--zone-3);
+}
+
+.zone-4 .card-body {
+    border-top: 4px solid var(--zone-4);
+}
+
+.zone-5 .card-body {
+    border-top: 4px solid var(--zone-5);
+}
+
+.zone-6 .card-body {
+    border-top: 4px solid var(--zone-6);
+}
+
+/* Slow swell on the zone accent, like light moving through water */
+@keyframes swell {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+    }
+}
+
+.zone-card .card-body {
+    animation: swell 9s ease-in-out infinite;
+}
+
+.zone-2 .card-body {
+    animation-delay: -1.5s;
+}
+
+.zone-3 .card-body {
+    animation-delay: -3s;
+}
+
+.zone-4 .card-body {
+    animation-delay: -4.5s;
+}
+
+.zone-5 .card-body {
+    animation-delay: -6s;
+}
+
+.zone-6 .card-body {
+    animation-delay: -7.5s;
+}
+
+/* Respect the visitor's system setting for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .zone-card .card-body {
+        animation: none;
+    }
+}
