@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>Zones — Aquarium World</title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main>
+            <h1>Six zones</h1>
+            <p>Each one more dangerous than the last.</p>
+
+            <ul>
+                <% zones.forEach(zone=> { %>
+                    <li>
+                        <a href="/zones/<%= zone.slug %>">
+                            <h2>
+                                <%= zone.name %>
+                            </h2>
+                        </a>
+                        <p>Danger level <%= zone.danger_level %> of 6</p>
+                        <p>
+                            <%= zone.tagline %>
+                        </p>
+                    </li>
+                    <% }) %>
+            </ul>
+        </main>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>

@@ -1,4 +1,5 @@
 import express from 'express';
+import { all } from './db.mjs';
 
 const app = express();
 const PORT = 5000;
@@ -10,6 +11,11 @@ app.use(express.static('public'));
 
 app.get('/', (request, response) => {
   response.render('home');
+});
+
+app.get('/zones', async (request, response) => {
+  const zones = await all('SELECT * FROM zones ORDER BY danger_level');
+  response.render('zones', { zones });
 });
 
 app.listen(PORT, () => {
