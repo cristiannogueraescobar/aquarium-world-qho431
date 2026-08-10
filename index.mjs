@@ -11,6 +11,17 @@ app.use(express.static('public'));
 // Parse form submissions sent as URL-encoded data
 app.use(express.urlencoded({ extended: true }));
 
+// IUCN Red List categories, with a plain-English explanation for visitors
+const iucnNames = {
+  CR: { name: 'Critically Endangered', note: 'Facing an extremely high risk of extinction in the wild.' },
+  EN: { name: 'Endangered', note: 'Facing a very high risk of extinction in the wild.' },
+  VU: { name: 'Vulnerable', note: 'At high risk of becoming endangered if nothing changes.' },
+  NT: { name: 'Near Threatened', note: 'Not at risk yet, but likely to be soon.' },
+  LC: { name: 'Least Concern', note: 'Widespread and not currently at risk.' },
+  DD: { name: 'Data Deficient', note: 'There is not enough information to judge how the species is doing.' },
+  NE: { name: 'Not Evaluated', note: 'The IUCN has not assessed this species yet.' }
+};
+
 app.get('/', (request, response) => {
   response.render('home');
 });
@@ -26,6 +37,14 @@ app.get('/zones/:slug', async (request, response) => {
     [request.params.slug]
   );
 
+  const species = await all(
+    'SELECT * FROM species WHERE zone_id = ? ORDER BY common_name',
+    [zone.id]
+  );
+
+  response.render('zone', { zone, species });
+});
+
 app.get('/species/:slug', async (request, response) => {
   const animal = await get(
     `SELECT species.*, zones.name AS zone_name, zones.slug AS zone_slug,
@@ -36,15 +55,7 @@ app.get('/species/:slug', async (request, response) => {
     [request.params.slug]
   );
 
-  response.render('species', { animal });
-});
-
-  const species = await all(
-    'SELECT * FROM species WHERE zone_id = ? ORDER BY common_name',
-    [zone.id]
-  );
-
-  response.render('zone', { zone, species });
+  response.render('species', { animal, iucnNames });
 });
 
 app.get('/faq', (request, response) => {

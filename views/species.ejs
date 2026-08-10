@@ -26,9 +26,14 @@
         </div>
 
         <main class="species-page">
-            <p class="iucn iucn-<%= animal.iucn_status %>">
-                <%= animal.iucn_status %>
-            </p>
+            <div class="iucn-wrap">
+                <button type="button" class="iucn iucn-<%= animal.iucn_status %>" aria-describedby="iucn-note">
+                    <%= iucnNames[animal.iucn_status].name %>
+                </button>
+                <span class="iucn-note" id="iucn-note" role="tooltip">
+                    <%= iucnNames[animal.iucn_status].note %>
+                </span>
+            </div>
 
             <p class="lead">
                 <%= animal.description %>
@@ -61,6 +66,8 @@
         </main>
 
         <%- include('partials/footer') %>
+
+            <script src="/js/iucn-tooltip.js"></script>
 </body>
 
 </html>

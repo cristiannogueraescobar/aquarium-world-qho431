@@ -430,3 +430,91 @@ footer p {
 .lead {
     font-size: 1.15rem;
 }
+
+.iucn-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 1.4rem;
+}
+
+.iucn {
+    border: 0;
+    padding: 0.35rem 0.9rem;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    cursor: help;
+}
+
+.iucn-note {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 5;
+    width: max-content;
+    max-width: 20rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--sand);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+}
+
+/* Show on keyboard focus and on click, everywhere */
+.iucn:focus-visible+.iucn-note,
+.iucn-wrap.is-open .iucn-note {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* And on hover, only where there is a real pointer */
+@media (hover: hover) and (pointer: fine) {
+    .iucn-wrap:hover .iucn-note {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.iucn-CR {
+    background: #a01b1b;
+}
+
+.iucn-EN {
+    background: #c25b18;
+}
+
+.iucn-VU {
+    background: #b98a12;
+}
+
+.iucn-NT {
+    background: #6d7f2e;
+}
+
+.iucn-LC {
+    background: #2f6b45;
+}
+
+.iucn-DD {
+    background: #5c6670;
+}
+
+.iucn-NE {
+    background: #5c6670;
+}
+
+.zone-header .danger-badge {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.zone-1 .zone-header .danger-badge {
+    color: var(--ink-soft);
+}
