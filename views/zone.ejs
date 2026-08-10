@@ -8,41 +8,49 @@
         </title>
 </head>
 
-<body>
+<body class="zone-<%= zone.danger_level %>">
     <%- include('partials/header') %>
 
-        <main>
-            <p><a href="/zones">Back to all zones</a></p>
-
+        <div class="zone-header">
+            <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
             <h1>
                 <%= zone.name %>
             </h1>
-            <p>Danger level <%= zone.danger_level %> of 6</p>
             <p>
                 <%= zone.description %>
             </p>
+        </div>
 
+        <main>
             <h2>What lives here</h2>
 
-            <ul>
-                <% species.forEach(animal=> { %>
-                    <li>
-                        <img src="/images/species/<%= animal.image %>" alt="<%= animal.common_name %>">
-                        <h3><a href="/species/<%= animal.slug %>">
+            <ul class="accordion">
+                <% species.forEach((animal, index)=> { %>
+                    <li class="panel" style="background-image: url('/images/species/<%= animal.image %>')">
+                        <button type="button" class="panel-toggle" aria-expanded="false">
+                            <span class="panel-name">
                                 <%= animal.common_name %>
-                            </a></h3>
-                        <p><em>
+                            </span>
+                        </button>
+                        <div class="panel-content">
+                            <p class="scientific">
                                 <%= animal.scientific_name %>
-                            </em></p>
-                        <p>
-                            <%= animal.summary %>
-                        </p>
+                            </p>
+                            <p>
+                                <%= animal.summary %>
+                            </p>
+                            <a href="/species/<%= animal.slug %>">Read more</a>
+                        </div>
                     </li>
                     <% }) %>
             </ul>
+
+            <p><a href="/zones">Back to all zones</a></p>
         </main>
 
         <%- include('partials/footer') %>
+
+            <script src="/js/zone-accordion.js"></script>
 </body>
 
 </html>
