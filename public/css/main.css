@@ -634,6 +634,120 @@ form button:hover {
     border-width: 2px;
 }
 
+/* Test yourself game ====================================================== */
+
+.quiz-page {
+    max-width: 44rem;
+}
+
+.quiz-list,
+.quiz-answer {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    counter-reset: rank;
+}
+
+.quiz-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem;
+    margin-bottom: 0.7rem;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.quiz-item::before {
+    counter-increment: rank;
+    content: counter(rank);
+    flex: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--turquoise-dark);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.quiz-item img {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.quiz-item-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.quiz-item-text strong {
+    display: block;
+}
+
+.quiz-item-text .scientific {
+    margin: 0;
+}
+
+.quiz-move {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.quiz-move button {
+    width: 2.2rem;
+    height: 1.7rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: 3px;
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.quiz-move button:hover:not(:disabled) {
+    background: var(--turquoise-dark);
+    border-color: var(--turquoise-dark);
+    color: white;
+}
+
+.quiz-move button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.quiz-move button:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 1px;
+}
+
+.quiz-check,
+.quiz-next,
+.quiz-again {
+    padding: 0.7rem 1.6rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--turquoise-dark);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.quiz-check:hover,
+.quiz-next:hover,
+.quiz-again:hover {
+    background: var(--turquoise);
+}
+
 /* 10. Narrow screens ====================================================== */
 
 @media (max-width: 48rem) {
