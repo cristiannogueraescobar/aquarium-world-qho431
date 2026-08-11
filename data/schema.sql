@@ -42,10 +42,13 @@ DROP TABLE IF EXISTS events;
 
 CREATE TABLE events (
   id           INTEGER PRIMARY KEY,
+  slug         TEXT NOT NULL,
   title        TEXT NOT NULL,
-  slug         TEXT NOT NULL UNIQUE,
   category     TEXT NOT NULL,
   event_date   TEXT NOT NULL,
   description  TEXT NOT NULL,
   image        TEXT
 );
+
+CREATE INDEX idx_events_date ON events(event_date);
+CREATE INDEX idx_events_slug ON events(slug);
