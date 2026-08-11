@@ -92,6 +92,10 @@ app.get('/api/quiz', async (request, response) => {
   response.json(animals);
 });
 
+app.get('/test-yourself', (request, response) => {
+  response.render('test-yourself');
+});
+
 app.listen(PORT, () => {
   console.log(`Aquarium World running at http://localhost:${PORT}`);
 });
