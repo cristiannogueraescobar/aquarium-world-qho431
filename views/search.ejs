@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>Search — Aquarium World</title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="search-page">
+            <h1>Search the collection</h1>
+            <p>Twenty-four animals across six zones. Search by common name or
+                scientific name.</p>
+
+            <div class="search-box">
+                <label for="search-input">Animal name</label>
+                <input type="search" id="search-input" name="q" placeholder="shark, jellyfish, Conus…">
+                <button type="button" id="search-button">Search</button>
+            </div>
+
+            <div id="search-results" aria-live="polite"></div>
+        </main>
+
+        <%- include('partials/footer') %>
+
+            <script src="/js/search.js"></script>
+</body>
+
+</html>

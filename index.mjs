@@ -97,6 +97,27 @@ app.get('/test-yourself', (request, response) => {
   response.render('test-yourself');
 });
 
+// Returns species matching a search term as JSON, used by the search page
+app.get('/api/search', async (request, response) => {
+  const term = `%${request.query.q || ''}%`;
+
+  const results = await all(
+    `SELECT species.common_name, species.scientific_name, species.slug,
+            species.image, species.iucn_status, zones.name AS zone_name
+     FROM species
+     JOIN zones ON species.zone_id = zones.id
+     WHERE species.common_name LIKE ? OR species.scientific_name LIKE ?
+     ORDER BY species.common_name`,
+    [term, term]
+  );
+
+  response.json(results);
+});
+
+app.get('/search', (request, response) => {
+  response.render('search');
+});
+
 app.listen(PORT, () => {
   console.log(`Aquarium World running at http://localhost:${PORT}`);
 });
