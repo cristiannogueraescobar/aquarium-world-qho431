@@ -6,7 +6,8 @@ import path from 'path';
 const targets = [
   { dir: 'public/images/species', width: 1600 },
   { dir: 'public/images/zones', width: 1600 },
-  { dir: 'public/images', width: 1600 }
+  { dir: 'public/images', width: 1600 },
+  { dir: 'public/images/events', width: 1600 }
 ];
 
 for (const target of targets) {

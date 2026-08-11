@@ -828,6 +828,109 @@ form button:hover {
     margin: 0 0 3rem;
 }
 
+/* Search page ============================================================ */
+
+.search-page {
+    max-width: 44rem;
+}
+
+.search-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.7rem;
+    margin: 1.8rem 0 2rem;
+}
+
+.search-box label {
+    flex: 1 1 12rem;
+    font-weight: 600;
+}
+
+.search-box input {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: 4px;
+    font: inherit;
+    background: white;
+}
+
+.search-box input:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 1px;
+}
+
+.search-box button {
+    padding: 0.65rem 1.4rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--turquoise-dark);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: var(--turquoise);
+}
+
+.search-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.search-item {
+    margin-bottom: 0.7rem;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.search-item a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+.search-item a:hover {
+    background: rgba(31, 138, 149, 0.08);
+}
+
+.search-item img {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.search-item strong {
+    display: block;
+}
+
+.search-item .scientific,
+.search-zone {
+    display: block;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+.search-zone {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
 /* 10. Narrow screens ====================================================== */
 
 @media (max-width: 48rem) {
