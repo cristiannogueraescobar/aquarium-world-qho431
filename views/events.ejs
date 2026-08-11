@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>What's on — Aquarium World</title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="events-page">
+            <h1>What's on</h1>
+            <p class="lead">Six events run every week all year. Eight more happen once a
+                year, when one of our animals does something it only does in that season.</p>
+
+            <div class="event-controls">
+                <p class="control">
+                    <label for="year-select">Year</label>
+                    <select id="year-select"></select>
+                </p>
+
+                <p class="control">
+                    <label for="category-select">Type</label>
+                    <select id="category-select">
+                        <option value="all">All events</option>
+                        <option value="access">Behind the scenes</option>
+                        <option value="after-dark">After dark</option>
+                        <option value="talks">Talks</option>
+                        <option value="family">Family</option>
+                        <option value="seasonal">Seasonal</option>
+                    </select>
+                </p>
+            </div>
+
+            <div id="event-results" aria-live="polite">
+                <p>Loading the programme…</p>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
+
+            <script src="/js/events.js"></script>
+</body>
+
+</html>

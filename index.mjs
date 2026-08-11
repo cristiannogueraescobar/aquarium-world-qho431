@@ -147,6 +147,20 @@ app.get('/api/events', async (request, response) => {
   response.json(events);
 });
 
+// Years that actually have events, for the year selector
+app.get('/api/event-years', async (request, response) => {
+  const years = await all(
+    `SELECT DISTINCT strftime('%Y', event_date) AS year
+     FROM events ORDER BY year DESC`
+  );
+
+  response.json(years.map(row => row.year));
+});
+
+app.get('/events', (request, response) => {
+  response.render('events');
+});
+
 app.listen(PORT, () => {
   console.log(`Aquarium World running at http://localhost:${PORT}`);
 });
