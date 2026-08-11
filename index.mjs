@@ -78,6 +78,20 @@ app.post('/contact', async (request, response) => {
   response.render('contact-sent', { name });
 });
 
+// Returns eight random species as JSON: four for each round of the quiz
+app.get('/api/quiz', async (request, response) => {
+  const animals = await all(
+    `SELECT species.common_name, species.scientific_name, species.image,
+            species.iucn_status, zones.name AS zone_name, zones.danger_level
+     FROM species
+     JOIN zones ON species.zone_id = zones.id
+     ORDER BY RANDOM()
+     LIMIT 8`
+  );
+
+  response.json(animals);
+});
+
 app.listen(PORT, () => {
   console.log(`Aquarium World running at http://localhost:${PORT}`);
 });
