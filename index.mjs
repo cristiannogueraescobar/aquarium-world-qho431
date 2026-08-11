@@ -118,6 +118,35 @@ app.get('/search', (request, response) => {
   response.render('search');
 });
 
+// Returns the events for one year, optionally filtered by category.
+// One row per event (not per occurrence), with its next or last date.
+app.get('/api/events', async (request, response) => {
+  const year = request.query.year || String(new Date().getFullYear());
+  const category = request.query.category || 'all';
+
+  const params = [year];
+  let categoryFilter = '';
+
+  if (category !== 'all') {
+    categoryFilter = 'AND category = ?';
+    params.push(category);
+  }
+
+  const events = await all(
+    `SELECT slug, title, category, image, description,
+            COUNT(*) AS occurrences,
+            MIN(event_date) AS first_date,
+            MAX(event_date) AS last_date
+     FROM events
+     WHERE strftime('%Y', event_date) = ? ${categoryFilter}
+     GROUP BY slug
+     ORDER BY first_date`,
+    params
+  );
+
+  response.json(events);
+});
+
 app.listen(PORT, () => {
   console.log(`Aquarium World running at http://localhost:${PORT}`);
 });
