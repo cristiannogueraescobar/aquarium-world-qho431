@@ -22,8 +22,9 @@ const iucnNames = {
   NE: { name: 'Not Evaluated', note: 'The IUCN has not assessed this species yet.' }
 };
 
-app.get('/', (request, response) => {
-  response.render('home');
+app.get('/', async (request, response) => {
+  const zones = await all('SELECT * FROM zones ORDER BY danger_level');
+  response.render('home', { zones });
 });
 
 app.get('/zones', async (request, response) => {

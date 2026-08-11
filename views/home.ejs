@@ -3,15 +3,58 @@
 
 <head>
     <%- include('partials/head') %>
-        <title>Aquarium World — Home</title>
+        <title>Aquarium World — the ocean's most feared animals</title>
 </head>
 
 <body>
     <%- include('partials/header') %>
 
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Aquarium World</h1>
+                <p class="hero-line">An aquarium of the ocean's most feared animals, and the truth about them.</p>
+                <p class="hero-actions">
+                    <a class="button" href="/zones">Start the route</a>
+                    <a class="button button-quiet" href="/test-yourself">Test yourself</a>
+                </p>
+            </div>
+        </div>
+
         <main>
-            <h1>Aquarium World</h1>
-            <p>Placeholder content.</p>
+            <section class="intro">
+                <h2>Six rooms, and the danger only goes one way</h2>
+                <p class="lead">The route begins in a sunlit rockpool and ends in near darkness.
+                    Every animal on the way is one that people back away from, and most of them
+                    have far more to fear from us than we do from them.</p>
+            </section>
+
+            <h2>The zones</h2>
+
+            <ul class="card-grid">
+                <% zones.forEach(zone=> { %>
+                    <li class="card zone-card zone-<%= zone.danger_level %>">
+                        <a href="/zones/<%= zone.slug %>">
+                            <img src="/images/zones/<%= zone.image %>" alt="">
+                            <div class="card-body">
+                                <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
+                                <h3>
+                                    <%= zone.name %>
+                                </h3>
+                                <p>
+                                    <%= zone.tagline %>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                    <% }) %>
+            </ul>
+
+            <section class="intro">
+                <h2>Planning a visit?</h2>
+                <p>We are open every day from 9am to 6pm. The <a href="/faq">FAQ</a> covers
+                    the questions we get asked most, and you can <a href="/contact">send us a
+                        message</a> if yours is not there.</p>
+            </section>
         </main>
 
         <%- include('partials/footer') %>

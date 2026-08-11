@@ -748,6 +748,86 @@ form button:hover {
     background: var(--turquoise);
 }
 
+/* Home page ============================================================== */
+
+.hero {
+    position: relative;
+    min-height: 30rem;
+    background-image: url('/images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 24, 30, 0.9) 0%, rgba(8, 24, 30, 0.1) 65%);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 68rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 0.4rem;
+}
+
+.hero-line {
+    font-size: 1.25rem;
+    max-width: 34rem;
+    margin: 0 0 1.6rem;
+}
+
+.hero-actions {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.6rem;
+    border-radius: 4px;
+    background: var(--turquoise);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: var(--turquoise-dark);
+}
+
+.button-quiet {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.button-quiet:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+.intro {
+    max-width: 44rem;
+    margin: 0 0 3rem;
+}
+
 /* 10. Narrow screens ====================================================== */
 
 @media (max-width: 48rem) {
