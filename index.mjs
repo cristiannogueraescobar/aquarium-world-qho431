@@ -161,6 +161,68 @@ app.get('/events', (request, response) => {
   response.render('events');
 });
 
+
+// Returns the dates one event runs on in a given year, as JSON.
+// Each date is flagged as past or upcoming so the page can label it.
+app.get('/api/events/:slug', async (request, response) => {
+  const year = request.query.year || String(new Date().getFullYear());
+
+  const dates = await all(
+    `SELECT event_date,
+            CASE WHEN DATE(event_date) < DATE('now') THEN 1 ELSE 0 END AS has_passed
+     FROM events
+     WHERE slug = ? AND strftime('%Y', event_date) = ?
+     ORDER BY event_date`,
+    [request.params.slug, year]
+  );
+
+  response.json(dates);
+});
+
+// Event detail page. The event itself is rendered on the server, and the
+// list of dates is reloaded with AJAX when the visitor changes the year.
+app.get('/events/:slug', async (request, response) => {
+  const slug = request.params.slug;
+
+  const event = await get(
+    'SELECT slug, title, category, description, image FROM events WHERE slug = ?',
+    [slug]
+  );
+
+  // Unknown slugs get a proper 404 page rather than a server error
+  if (!event) {
+    response.status(404).render('not-found');
+    return;
+  }
+
+  const yearRows = await all(
+    `SELECT DISTINCT strftime('%Y', event_date) AS year
+     FROM events WHERE slug = ? ORDER BY year DESC`,
+    [slug]
+  );
+
+  const years = yearRows.map(row => row.year);
+  const thisYear = String(new Date().getFullYear());
+
+  // Use the year asked for, this year if it has dates, otherwise the latest
+  let selectedYear = years[0];
+  if (years.includes(request.query.year)) selectedYear = request.query.year;
+  else if (years.includes(thisYear)) selectedYear = thisYear;
+
+  const dates = await all(
+    `SELECT event_date,
+            CASE WHEN DATE(event_date) < DATE('now') THEN 1 ELSE 0 END AS has_passed
+     FROM events
+     WHERE slug = ? AND strftime('%Y', event_date) = ?
+     ORDER BY event_date`,
+    [slug, selectedYear]
+  );
+
+  response.render('event', {
+    event, years, selectedYear, dates, categoryNames
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Aquarium World running at http://localhost:${PORT}`);
 });

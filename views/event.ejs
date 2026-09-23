@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title><%= event.title %> — Aquarium World</title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="event-page">
+            <p class="event-breadcrumb"><a href="/events">Back to what's on</a></p>
+
+            <img class="event-image" src="/images/events/<%= event.image %>" alt="">
+
+            <p class="event-category"><%= categoryNames[event.category] %></p>
+
+            <h1><%= event.title %></h1>
+
+            <p class="lead"><%= event.description %></p>
+
+            <h2>Dates</h2>
+
+            <p class="control">
+                <label for="event-year">Year</label>
+                <select id="event-year">
+                    <% years.forEach(function (year) { %>
+                        <option value="<%= year %>" <%= year === selectedYear ? 'selected' : '' %>><%= year %></option>
+                    <% }); %>
+                </select>
+            </p>
+
+            <div id="event-dates" data-slug="<%= event.slug %>" aria-live="polite">
+                <% var stillToCome = dates.filter(function (date) { return date.has_passed === 0; }).length; %>
+
+                <p class="event-summary">
+                    <% if (dates.length === 0) { %>
+                        This event did not run in <%= selectedYear %>.
+                    <% } else if (stillToCome === 0) { %>
+                        All <%= dates.length %> dates in <%= selectedYear %> have already taken place.
+                    <% } else { %>
+                        <%= stillToCome %> of <%= dates.length %> dates in <%= selectedYear %> are still to come.
+                    <% } %>
+                </p>
+
+                <ul class="date-list">
+                    <% dates.forEach(function (date) { %>
+                        <li>
+                            <time datetime="<%= date.event_date %>"><%= date.event_date %></time>
+                            <span class="date-status <%= date.has_passed ? 'past' : 'upcoming' %>">
+                                <%= date.has_passed ? 'Already taken place' : 'Upcoming' %>
+                            </span>
+                        </li>
+                    <% }); %>
+                </ul>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
+
+            <script src="/js/event-dates.js"></script>
+</body>
+
+</html>
