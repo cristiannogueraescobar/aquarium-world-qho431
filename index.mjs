@@ -22,6 +22,16 @@ const iucnNames = {
   NE: { name: 'Not Evaluated', note: 'The IUCN has not assessed this species yet.' }
 };
 
+
+// Event categories, mapped to the wording used in the visitor-facing pages
+const categoryNames = {
+  'access': 'Behind the scenes',
+  'after-dark': 'After dark',
+  'talks': 'Talks',
+  'family': 'Family',
+  'seasonal': 'Seasonal'
+};
+
 app.get('/', async (request, response) => {
   const zones = await all('SELECT * FROM zones ORDER BY danger_level');
   response.render('home', { zones });
