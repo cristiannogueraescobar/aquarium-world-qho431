@@ -931,7 +931,200 @@ form button:hover {
     letter-spacing: 0.06em;
 }
 
-/* 10. Narrow screens ====================================================== */
+/* 10. Events ============================================================== */
+
+/* Year and category selectors on the what's on page */
+.event-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.control label {
+    font-weight: 600;
+}
+
+.control select {
+    font: inherit;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: #fff;
+    color: var(--ink);
+}
+
+.control select:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 2px;
+}
+
+/* Grid of event cards, rebuilt by AJAX whenever a filter changes */
+.event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    overflow: hidden;
+}
+
+.event-card a {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.event-card a:hover h2 {
+    color: var(--turquoise-dark);
+    text-decoration: underline;
+}
+
+.event-card a:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 2px;
+}
+
+.event-card img {
+    display: block;
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+}
+
+/* Events that have finished are muted, so the programme reads at a glance */
+.event-card.is-past img {
+    filter: grayscale(0.7);
+    opacity: 0.75;
+}
+
+.event-body {
+    padding: 1rem 1.1rem 1.3rem;
+}
+
+.event-body h2 {
+    font-size: 1.2rem;
+    margin: 0.4rem 0 0.3rem;
+}
+
+.event-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.event-tag,
+.event-category {
+    display: inline-block;
+    background: var(--turquoise);
+    color: #fff;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+}
+
+.event-past {
+    background: var(--ink-soft);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+}
+
+.event-when {
+    margin: 0.2rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+/* Event detail page */
+.event-breadcrumb {
+    margin-top: 0;
+}
+
+.event-image {
+    width: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+    border-radius: 0.6rem;
+}
+
+.event-page h1 {
+    margin: 0.6rem 0 0.4rem;
+}
+
+/* Tells the visitor straight away whether the event has already run */
+.event-summary {
+    background: #fff;
+    border-left: 4px solid var(--turquoise);
+    border-radius: 0.3rem;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.date-list {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    gap: 0.5rem;
+}
+
+.date-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    padding: 0.55rem 0.8rem;
+}
+
+.date-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.date-status.past {
+    color: var(--ink-soft);
+}
+
+.date-status.upcoming {
+    color: var(--turquoise-dark);
+}
+
+/* Shown if an AJAX request fails, so the page never sits empty */
+.error {
+    color: var(--coral);
+    font-weight: 600;
+}
+
+.not-found-page {
+    text-align: center;
+}
+
+/* 11. Narrow screens ====================================================== */
 
 @media (max-width: 48rem) {
     h1 {
@@ -981,5 +1174,39 @@ form button:hover {
         opacity: 1;
         pointer-events: auto;
         padding: 0 1rem 1.1rem;
+    }
+
+    /* Event cards and dates drop to a single column */
+    .event-list,
+    .date-list {
+        grid-template-columns: 1fr;
+    }
+
+    .event-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .event-image {
+        max-height: 14rem;
+    }
+}
+
+/* 12. Small phones ======================================================== */
+
+@media (max-width: 30rem) {
+    main {
+        padding: 1.75rem 1rem 3rem;
+    }
+
+    /* Status moves under the date so neither is squeezed */
+    .date-list li {
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .event-card img {
+        height: 8rem;
     }
 }
