@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>All animals A–Z — Aquarium World</title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="az-page">
+            <h1>All animals, A to Z</h1>
+            <p class="lead">Every one of the <%= total %> animals in the building, listed by
+                common name. If you remember the animal but not the room it was in, start here.</p>
+
+            <nav class="az-jump" aria-label="Jump to a letter">
+                <% letters.forEach(function (group) { %>
+                    <a href="#letter-<%= group.letter %>"><%= group.letter %></a>
+                <% }); %>
+            </nav>
+
+            <% letters.forEach(function (group) { %>
+                <section class="az-group">
+                    <h2 id="letter-<%= group.letter %>"><%= group.letter %></h2>
+
+                    <ul class="az-list">
+                        <% group.animals.forEach(function (animal) { %>
+                            <li class="az-item zone-<%= animal.danger_level %>">
+                                <a href="/species/<%= animal.slug %>">
+                                    <strong><%= animal.common_name %></strong>
+                                    <span class="scientific"><%= animal.scientific_name %></span>
+                                </a>
+                                <p class="az-meta">
+                                    <%= animal.zone_name %> ·
+                                    <%= iucnNames[animal.iucn_status].name %>
+                                </p>
+                            </li>
+                        <% }); %>
+                    </ul>
+                </section>
+            <% }); %>
+        </main>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>

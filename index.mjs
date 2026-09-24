@@ -65,6 +65,35 @@ app.get('/zones', wrap(async (request, response) => {
   response.render('zones', { zones });
 }));
 
+// Every animal in one alphabetical list, for a visitor who remembers the
+// animal but not the zone it lives in
+app.get('/species', wrap(async (request, response) => {
+  const species = await all(
+    `SELECT species.common_name, species.scientific_name, species.slug,
+            species.iucn_status, zones.name AS zone_name,
+            zones.danger_level,
+            UPPER(SUBSTR(species.common_name, 1, 1)) AS initial
+     FROM species
+     JOIN zones ON species.zone_id = zones.id
+     ORDER BY species.common_name`
+  );
+
+  // Group the rows by first letter so the page can print one list per letter
+  const letters = [];
+
+  species.forEach(animal => {
+    const last = letters[letters.length - 1];
+
+    if (!last || last.letter !== animal.initial) {
+      letters.push({ letter: animal.initial, animals: [animal] });
+    } else {
+      last.animals.push(animal);
+    }
+  });
+
+  response.render('species-index', { letters, total: species.length, iucnNames });
+}));
+
 app.get('/zones/:slug', wrap(async (request, response) => {
   const zone = await get(
     'SELECT * FROM zones WHERE slug = ?',
@@ -154,6 +183,10 @@ function validateContact(body) {
 
   return { values, errors };
 }
+
+app.get('/accessibility', (request, response) => {
+  response.render('accessibility');
+});
 
 app.get('/contact', (request, response) => {
   response.render('contact', { values: {}, errors: {} });

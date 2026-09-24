@@ -1325,6 +1325,97 @@ main>.intro p {
     }
 }
 
+/* Accessibility page: a column of prose, held to a comfortable measure */
+.accessibility-page {
+    max-width: 46rem;
+}
+
+.accessibility-page p {
+    max-width: 62ch;
+}
+
+/* A to Z index of every animal */
+.az-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.8rem 0 1rem;
+}
+
+.az-jump a {
+    display: inline-block;
+    min-width: 2.2rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+    background: #fff;
+    text-align: center;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.az-jump a:hover {
+    background: var(--turquoise-dark);
+    border-color: var(--turquoise-dark);
+    color: #fff;
+}
+
+.az-group h2 {
+    margin: 2.5rem 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--line);
+}
+
+.az-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.9rem;
+}
+
+.az-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--turquoise);
+    border-radius: 0.4rem;
+    padding: 0.8rem 1rem;
+}
+
+/* Each entry carries the colour of the zone the animal lives in */
+.az-item.zone-1 { border-left-color: var(--zone-1); }
+.az-item.zone-2 { border-left-color: var(--zone-2); }
+.az-item.zone-3 { border-left-color: var(--zone-3); }
+.az-item.zone-4 { border-left-color: var(--zone-4); }
+.az-item.zone-5 { border-left-color: var(--zone-5); }
+.az-item.zone-6 { border-left-color: var(--zone-6); }
+
+.az-item a {
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.az-item a:hover strong {
+    text-decoration: underline;
+}
+
+.az-item strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.az-item .scientific {
+    display: block;
+    margin: 0;
+}
+
+.az-meta {
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+}
+
 /* FAQ, rendered from the faqs table as a description list */
 .faq-list {
     margin: 2rem 0 3rem;
