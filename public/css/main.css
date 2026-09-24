@@ -593,29 +593,30 @@ footer p {
 
 /* 7. Species pages ======================================================== */
 
+/* Two columns rather than a wide strip: a 4:3 photograph keeps the animal
+   recognisable, where a full-width banner crops it to a band of scenery */
 .species-hero {
     position: relative;
-    min-height: 24rem;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--ink);
+    color: white;
 }
 
-.species-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(8, 24, 30, 0.9) 0%, rgba(8, 24, 30, 0) 60%);
+.species-photo {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
+
+
 
 .species-hero-text {
-    position: relative;
-    z-index: 1;
-    max-width: 68rem;
-    width: 100%;
-    margin: 0 auto;
-    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem);
     color: white;
 }
 
@@ -1210,11 +1211,6 @@ form button:hover {
     color: #fff;
 }
 
-/* A little more height so the animal is not cropped to a letterbox strip */
-.species-hero {
-    min-height: 27rem;
-}
-
 /* Section rhythm: one rule instead of a margin set case by case, so every
    block of the page is separated by the same amount */
 main>h2 {
@@ -1607,7 +1603,7 @@ select:focus-visible,
     }
 
     .species-hero {
-        min-height: 16rem;
+        grid-template-columns: 1fr;
     }
 
     .zone-header {
