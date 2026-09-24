@@ -11,14 +11,16 @@
 <body class="zone-<%= zone.danger_level %>">
     <%- include('partials/header') %>
 
-        <div class="zone-header">
-            <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
-            <h1>
-                <%= zone.name %>
-            </h1>
-            <p>
-                <%= zone.description %>
-            </p>
+        <div class="zone-header" style="background-image: url('/images/zones/<%= zone.image %>')">
+            <div class="zone-header-text">
+                <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
+                <h1>
+                    <%= zone.name %>
+                </h1>
+                <p>
+                    <%= zone.description %>
+                </p>
+            </div>
         </div>
 
         <main>

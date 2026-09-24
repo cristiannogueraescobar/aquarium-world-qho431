@@ -285,8 +285,8 @@ footer p {
     padding: 0;
     margin: 2rem 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    gap: 1.8rem;
 }
 
 .card {
@@ -297,7 +297,7 @@ footer p {
 }
 
 .card-body {
-    padding: 1rem 1.1rem 1.3rem;
+    padding: 1.1rem 1.3rem 1.5rem;
 }
 
 .danger-badge {
@@ -312,7 +312,7 @@ footer p {
 
 .zone-card img {
     width: 100%;
-    height: 11rem;
+    height: 13rem;
     object-fit: cover;
 }
 
@@ -394,10 +394,46 @@ footer p {
     }
 }
 
+/* The zone image carries the header, with the zone colour as a band underneath
+   so the position on the route is still obvious */
 .zone-header {
-    padding: 3rem 1.25rem;
+    position: relative;
+    min-height: 22rem;
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    background-size: cover;
+    background-position: center;
     color: white;
-    text-align: center;
+}
+
+.zone-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 24, 30, 0.9) 0%, rgba(8, 24, 30, 0.1) 70%);
+}
+
+.zone-header-text {
+    position: relative;
+    z-index: 1;
+    max-width: 68rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+}
+
+.zone-header-text p {
+    max-width: 48ch;
+    margin: 0;
+}
+
+.zone-header .danger-badge {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
 }
 
 .zone-header h1 {
@@ -414,33 +450,30 @@ footer p {
 }
 
 .zone-1 .zone-header {
-    background: var(--zone-1);
-    color: var(--ink);
+    border-bottom: 8px solid var(--zone-1);
 }
 
 /* Zone 1 is pale, so its badge keeps the dark text for contrast */
-.zone-1 .zone-header .danger-badge {
-    color: var(--ink-soft);
-}
+
 
 .zone-2 .zone-header {
-    background: var(--zone-2);
+    border-bottom: 8px solid var(--zone-2);
 }
 
 .zone-3 .zone-header {
-    background: var(--zone-3);
+    border-bottom: 8px solid var(--zone-3);
 }
 
 .zone-4 .zone-header {
-    background: var(--zone-4);
+    border-bottom: 8px solid var(--zone-4);
 }
 
 .zone-5 .zone-header {
-    background: var(--zone-5);
+    border-bottom: 8px solid var(--zone-5);
 }
 
 .zone-6 .zone-header {
-    background: var(--zone-6);
+    border-bottom: 8px solid var(--zone-6);
 }
 
 /* 6. Species accordion ==================================================== */
@@ -1144,6 +1177,34 @@ form button:hover {
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.18);
     color: #fff;
+}
+
+/* Section rhythm: one rule instead of a margin set case by case, so every
+   block of the page is separated by the same amount */
+main>h2 {
+    margin-top: 3.5rem;
+}
+
+main>h2:first-child {
+    margin-top: 0;
+}
+
+main>.intro {
+    max-width: 60ch;
+    margin: 3rem 0 0;
+}
+
+main>.intro p {
+    margin-bottom: 0;
+}
+
+/* The filters read as a toolbar rather than as loose form controls */
+.event-controls {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 1rem 1.2rem;
+    align-items: center;
 }
 
 /* Visual polish ============================================================ */
