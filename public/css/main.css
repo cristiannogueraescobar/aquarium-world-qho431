@@ -22,6 +22,9 @@
     --turquoise: #1f8a95;
     --turquoise-dark: #14606a;
     --coral: #e0674a;
+    /* Darker coral for text: the lighter one only reaches 3.4:1 on white,
+       which is below the WCAG minimum for body-sized text */
+    --coral-text: #b83d23;
     --line: #d8d2c4;
 
     /* Display face used for headings, self-hosted so the site works offline */
@@ -1329,7 +1332,8 @@ form button:hover {
 .event-tag,
 .event-category {
     display: inline-block;
-    background: var(--turquoise);
+    /* The darker turquoise clears 4.5:1 against white; the lighter one does not */
+    background: var(--turquoise-dark);
     color: #fff;
     font-size: 0.78rem;
     letter-spacing: 0.02em;
@@ -1413,7 +1417,7 @@ form button:hover {
 
 /* Shown if an AJAX request fails, so the page never sits empty */
 .error {
-    color: var(--coral);
+    color: var(--coral-text);
     font-weight: 600;
 }
 
@@ -1455,11 +1459,11 @@ form button:hover {
     border-radius: 0.3rem;
     padding: 0.8rem 1rem;
     font-weight: 600;
-    color: var(--coral);
+    color: var(--coral-text);
 }
 
 [aria-invalid="true"] {
-    border-color: var(--coral);
+    border-color: var(--coral-text);
 }
 
 /* 11. Narrow screens ====================================================== */
