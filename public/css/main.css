@@ -1245,6 +1245,15 @@ form button:hover {
     text-align: center;
 }
 
+/* Heading above each block of search results */
+.search-group {
+    margin: 2rem 0 0.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--turquoise-dark);
+}
+
 /* Replaces the form once the message has been sent with fetch */
 .contact-confirmation {
     background: #fff;

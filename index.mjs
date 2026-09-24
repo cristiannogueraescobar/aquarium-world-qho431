@@ -215,14 +215,40 @@ app.get('/test-yourself', (request, response) => {
 app.get('/api/search', wrap(async (request, response) => {
   const term = `%${request.query.q || ''}%`;
 
+  // One query across the whole site. Each branch returns the same six columns
+  // so the results can be unioned together and grouped on the page.
   const results = await all(
-    `SELECT species.common_name, species.scientific_name, species.slug,
-            species.image, species.iucn_status, zones.name AS zone_name
+    `SELECT 'Animals' AS group_name, species.common_name AS title,
+            species.scientific_name AS subtitle, zones.name AS context,
+            '/species/' || species.slug AS link,
+            '/images/species/' || species.image AS image
      FROM species
      JOIN zones ON species.zone_id = zones.id
-     WHERE species.common_name LIKE ? OR species.scientific_name LIKE ?
-     ORDER BY species.common_name`,
-    [term, term]
+     WHERE species.common_name LIKE :term OR species.scientific_name LIKE :term
+
+     UNION ALL
+     SELECT 'Zones', zones.name, zones.tagline,
+            'Danger ' || zones.danger_level || ' of 6',
+            '/zones/' || zones.slug, '/images/zones/' || zones.image
+     FROM zones
+     WHERE zones.name LIKE :term OR zones.tagline LIKE :term
+        OR zones.description LIKE :term
+
+     UNION ALL
+     SELECT 'Experiences', experiences.name, experiences.kind, zones.name,
+            '/zones/' || zones.slug, '/images/zones/' || zones.image
+     FROM experiences
+     JOIN zones ON experiences.zone_id = zones.id
+     WHERE experiences.name LIKE :term OR experiences.description LIKE :term
+
+     UNION ALL
+     SELECT 'Events', events.title, events.description, 'Event',
+            '/events/' || events.slug, '/images/events/' || events.image
+     FROM events
+     WHERE events.title LIKE :term OR events.description LIKE :term
+
+     ORDER BY group_name, title`,
+    { ':term': term }
   );
 
   response.json(results);

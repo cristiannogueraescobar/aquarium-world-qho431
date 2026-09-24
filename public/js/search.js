@@ -1,12 +1,21 @@
+// Site-wide search. One request returns animals, zones, experiences and
+// events, and the results are grouped on the page without a reload.
+
 const input = document.getElementById('search-input');
 const button = document.getElementById('search-button');
 const results = document.getElementById('search-results');
+
+// Event descriptions are long, so they are cut down for the result list
+function shorten(text, limit) {
+  if (!text || text.length <= limit) return text || '';
+  return text.slice(0, limit).trimEnd() + '…';
+}
 
 async function runSearch() {
   const term = input.value.trim();
 
   if (term === '') {
-    results.innerHTML = '<p>Type an animal name to search.</p>';
+    results.innerHTML = '<p>Type a name to search.</p>';
     return;
   }
 
@@ -19,36 +28,52 @@ async function runSearch() {
       throw new Error('The server did not respond properly');
     }
 
-    const animals = await response.json();
-    showResults(animals, term);
+    showResults(await response.json(), term);
   } catch (error) {
     results.innerHTML = '<p>Sorry, the search could not run just now. Please try again.</p>';
   }
 }
 
-function showResults(animals, term) {
-  if (animals.length === 0) {
-    results.innerHTML = `<p>Nothing matched "${term}". Try part of a name, like "shark" or "cone".</p>`;
+function showResults(matches, term) {
+  if (matches.length === 0) {
+    results.innerHTML =
+      `<p>Nothing matched "${term}". Try part of a name, like "shark", "dark" or "reef".</p>`;
     return;
   }
 
-  const heading = animals.length === 1
-    ? '1 animal found'
-    : `${animals.length} animals found`;
+  const heading = matches.length === 1
+    ? '1 result found'
+    : `${matches.length} results found`;
 
-  results.innerHTML = `<h2>${heading}</h2><ul class="search-list"></ul>`;
-  const list = results.querySelector('.search-list');
+  results.innerHTML = `<h2>${heading}</h2>`;
 
-  animals.forEach(animal => {
+  // Keep the order the server sent, but start a new list at each group
+  let currentGroup = '';
+  let list = null;
+
+  matches.forEach(match => {
+    if (match.group_name !== currentGroup) {
+      currentGroup = match.group_name;
+
+      const groupTitle = document.createElement('h3');
+      groupTitle.className = 'search-group';
+      groupTitle.textContent = currentGroup;
+      results.appendChild(groupTitle);
+
+      list = document.createElement('ul');
+      list.className = 'search-list';
+      results.appendChild(list);
+    }
+
     const item = document.createElement('li');
     item.className = 'search-item';
     item.innerHTML = `
-      <a href="/species/${animal.slug}">
-        <img src="/images/species/${animal.image}" alt="">
+      <a href="${match.link}">
+        <img src="${match.image}" alt="">
         <div>
-          <strong>${animal.common_name}</strong>
-          <span class="scientific">${animal.scientific_name}</span>
-          <span class="search-zone">${animal.zone_name}</span>
+          <strong>${match.title}</strong>
+          <span class="scientific">${shorten(match.subtitle, 90)}</span>
+          <span class="search-zone">${match.context}</span>
         </div>
       </a>
     `;
