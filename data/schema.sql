@@ -38,17 +38,27 @@ CREATE TABLE contact_messages (
   sent_at     TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+DROP TABLE IF EXISTS event_dates;
 DROP TABLE IF EXISTS events;
 
+/* One row per event: the details that never change between dates */
 CREATE TABLE events (
   id           INTEGER PRIMARY KEY,
-  slug         TEXT NOT NULL,
+  slug         TEXT NOT NULL UNIQUE,
   title        TEXT NOT NULL,
   category     TEXT NOT NULL,
-  event_date   TEXT NOT NULL,
   description  TEXT NOT NULL,
-  image        TEXT
+  image        TEXT NOT NULL
 );
 
-CREATE INDEX idx_events_date ON events(event_date);
+/* One row per occurrence: a weekly event has 52 of these a year */
+CREATE TABLE event_dates (
+  id          INTEGER PRIMARY KEY,
+  event_id    INTEGER NOT NULL,
+  event_date  TEXT    NOT NULL,
+  FOREIGN KEY (event_id) REFERENCES events(id),
+  UNIQUE (event_id, event_date)
+);
+
+CREATE INDEX idx_event_dates_date ON event_dates(event_date);
 CREATE INDEX idx_events_slug ON events(slug);

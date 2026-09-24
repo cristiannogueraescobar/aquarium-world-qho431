@@ -138,18 +138,20 @@ app.get('/api/events', async (request, response) => {
   let categoryFilter = '';
 
   if (category !== 'all') {
-    categoryFilter = 'AND category = ?';
+    categoryFilter = 'AND events.category = ?';
     params.push(category);
   }
 
   const events = await all(
-    `SELECT slug, title, category, image, description,
-            COUNT(*) AS occurrences,
-            MIN(event_date) AS first_date,
-            MAX(event_date) AS last_date
+    `SELECT events.slug, events.title, events.category, events.image,
+            events.description,
+            COUNT(event_dates.id) AS occurrences,
+            MIN(event_dates.event_date) AS first_date,
+            MAX(event_dates.event_date) AS last_date
      FROM events
-     WHERE strftime('%Y', event_date) = ? ${categoryFilter}
-     GROUP BY slug
+     JOIN event_dates ON event_dates.event_id = events.id
+     WHERE strftime('%Y', event_dates.event_date) = ? ${categoryFilter}
+     GROUP BY events.id
      ORDER BY first_date`,
     params
   );
@@ -161,7 +163,7 @@ app.get('/api/events', async (request, response) => {
 app.get('/api/event-years', async (request, response) => {
   const years = await all(
     `SELECT DISTINCT strftime('%Y', event_date) AS year
-     FROM events ORDER BY year DESC`
+     FROM event_dates ORDER BY year DESC`
   );
 
   response.json(years.map(row => row.year));
@@ -178,11 +180,13 @@ app.get('/api/events/:slug', async (request, response) => {
   const year = request.query.year || String(new Date().getFullYear());
 
   const dates = await all(
-    `SELECT event_date,
-            CASE WHEN DATE(event_date) < DATE('now') THEN 1 ELSE 0 END AS has_passed
-     FROM events
-     WHERE slug = ? AND strftime('%Y', event_date) = ?
-     ORDER BY event_date`,
+    `SELECT event_dates.event_date,
+            CASE WHEN DATE(event_dates.event_date) < DATE('now')
+                 THEN 1 ELSE 0 END AS has_passed
+     FROM event_dates
+     JOIN events ON events.id = event_dates.event_id
+     WHERE events.slug = ? AND strftime('%Y', event_dates.event_date) = ?
+     ORDER BY event_dates.event_date`,
     [request.params.slug, year]
   );
 
@@ -195,7 +199,7 @@ app.get('/events/:slug', async (request, response) => {
   const slug = request.params.slug;
 
   const event = await get(
-    'SELECT slug, title, category, description, image FROM events WHERE slug = ?',
+    'SELECT id, slug, title, category, description, image FROM events WHERE slug = ?',
     [slug]
   );
 
@@ -207,8 +211,8 @@ app.get('/events/:slug', async (request, response) => {
 
   const yearRows = await all(
     `SELECT DISTINCT strftime('%Y', event_date) AS year
-     FROM events WHERE slug = ? ORDER BY year DESC`,
-    [slug]
+     FROM event_dates WHERE event_id = ? ORDER BY year DESC`,
+    [event.id]
   );
 
   const years = yearRows.map(row => row.year);
@@ -222,10 +226,10 @@ app.get('/events/:slug', async (request, response) => {
   const dates = await all(
     `SELECT event_date,
             CASE WHEN DATE(event_date) < DATE('now') THEN 1 ELSE 0 END AS has_passed
-     FROM events
-     WHERE slug = ? AND strftime('%Y', event_date) = ?
+     FROM event_dates
+     WHERE event_id = ? AND strftime('%Y', event_date) = ?
      ORDER BY event_date`,
-    [slug, selectedYear]
+    [event.id, selectedYear]
   );
 
   response.render('event', {

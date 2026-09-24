@@ -148,36 +148,53 @@ function pad(number) {
   return String(number).padStart(2, '0');
 }
 
-// Build one row per occurrence
-const rows = [];
+// Build the list of dates for each event
+const eventList = [...weekly, ...seasonal];
+const occurrences = [];
 
 for (const year of YEARS) {
   for (const event of weekly) {
     for (const date of datesForWeekday(year, event.weekday)) {
-      rows.push([event.slug, event.title, event.category, date, event.description, event.image]);
+      occurrences.push([event.slug, date]);
     }
   }
 
   for (const event of seasonal) {
-    const date = `${year}-${pad(event.month)}-${pad(event.day)}`;
-    rows.push([event.slug, event.title, event.category, date, event.description, event.image]);
+    occurrences.push([event.slug, `${year}-${pad(event.month)}-${pad(event.day)}`]);
   }
 }
 
 db.serialize(() => {
+  db.run('PRAGMA foreign_keys = ON');
+
+  // Child rows go first, so the foreign key is never left pointing nowhere
+  db.run('DELETE FROM event_dates');
   db.run('DELETE FROM events');
 
-  const statement = db.prepare(
-    `INSERT INTO events (slug, title, category, event_date, description, image)
-     VALUES (?, ?, ?, ?, ?, ?)`
+  const insertEvent = db.prepare(
+    `INSERT INTO events (slug, title, category, description, image)
+     VALUES (?, ?, ?, ?, ?)`
   );
 
-  for (const row of rows) {
-    statement.run(row);
+  for (const event of eventList) {
+    insertEvent.run([
+      event.slug, event.title, event.category, event.description, event.image
+    ]);
   }
 
-  statement.finalize();
-  console.log(`Inserted ${rows.length} event occurrences`);
-});
+  insertEvent.finalize();
 
-db.close();
+  // Each date is linked to its event by id, looked up from the slug
+  const insertDate = db.prepare(
+    `INSERT INTO event_dates (event_id, event_date)
+     VALUES ((SELECT id FROM events WHERE slug = ?), ?)`
+  );
+
+  for (const [slug, date] of occurrences) {
+    insertDate.run([slug, date]);
+  }
+
+  insertDate.finalize();
+
+  console.log(`Inserted ${eventList.length} events and ${occurrences.length} dates`);
+});
