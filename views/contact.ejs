@@ -3,7 +3,7 @@
 
 <head>
     <%- include('partials/head') %>
-        <title>Contact — Aquarium World</title>
+        <title>Contact | Aquarium World</title>
 </head>
 
 <body>
@@ -60,7 +60,7 @@
 
                         <p>
                             <label for="message">Message</label>
-                            <span class="field-hint" id="message-hint">A few sentences is plenty.</span>
+                            <span class="field-hint" id="message-hint">A couple of sentences is usually enough.</span>
                             <textarea id="message" name="message" rows="6" maxlength="2000"
                                 aria-describedby="<%= errors.message ? 'message-error message-hint' : 'message-hint' %>"
                                 <%= errors.message ? 'aria-invalid="true"' : '' %> required><%= values.message || '' %></textarea>
@@ -74,18 +74,19 @@
                 </div>
 
                 <aside class="contact-aside">
-                    <h2>Before you write</h2>
-                    <p>The <a href="/faq">FAQ</a> answers the questions we are asked most,
-                        including opening times, how long a visit takes and where the animals
-                        come from.</p>
+                    <h2>Try the FAQ first</h2>
+                    <p>Opening times, how long the route takes, whether it suits young
+                        children and where our animals come from are all answered on the
+                        <a href="/faq">FAQ page</a>. It will be quicker than waiting for us.</p>
 
                     <h2>Opening times</h2>
                     <p><strong>Every day, 9am to 6pm.</strong><br>
-                        Last entry is at 5pm.</p>
+                        Last entry at 5pm, which leaves an hour to reach Blackwater.</p>
 
-                    <h2>What happens next</h2>
-                    <p>Your message is stored and answered by the visitor team. We only use
-                        the email address you give us to reply to you.</p>
+                    <h2>What we do with it</h2>
+                    <p>Your message goes to the visitor team and nowhere else. We use your
+                        email address to reply and for nothing further, and messages are not
+                        published anywhere on this site.</p>
                 </aside>
             </div>
         </main>

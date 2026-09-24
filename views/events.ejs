@@ -3,7 +3,7 @@
 
 <head>
     <%- include('partials/head') %>
-        <title>What's on — Aquarium World</title>
+        <title>What's on | Aquarium World</title>
 </head>
 
 <body>
@@ -62,7 +62,7 @@
                                         <h2><%= event.title %></h2>
                                         <p class="event-when">
                                             <%= event.occurrences > 1
-                                                ? 'Every week · ' + event.occurrences + ' dates'
+                                                ? 'Every week, ' + event.occurrences + ' dates this year'
                                                 : event.first_date %>
                                         </p>
                                     </div>

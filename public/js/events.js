@@ -60,7 +60,7 @@ function showEvents(events) {
     const isWeekly = event.occurrences > 1;
 
     const when = isWeekly
-      ? `Every week · ${event.occurrences} dates`
+      ? `Every week, ${event.occurrences} dates this year`
       : formatDate(event.first_date);
 
     const item = document.createElement('li');

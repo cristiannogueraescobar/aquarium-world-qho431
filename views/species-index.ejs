@@ -3,16 +3,17 @@
 
 <head>
     <%- include('partials/head') %>
-        <title>All animals A–Z — Aquarium World</title>
+        <title>Animals A to Z | Aquarium World</title>
 </head>
 
 <body>
     <%- include('partials/header') %>
 
         <main class="az-page">
-            <h1>All animals, A to Z</h1>
-            <p class="lead">Every one of the <%= total %> animals in the building, listed by
-                common name. If you remember the animal but not the room it was in, start here.</p>
+            <h1>Every animal, A to Z</h1>
+            <p class="lead">All <%= total %> animals, by common name. Useful if you remember
+                the animal but not which room it was in. The colour on the left of each entry
+                is the zone it lives in.</p>
 
             <h2 class="visually-hidden">Jump to a letter</h2>
 
@@ -34,8 +35,7 @@
                                     <span class="scientific"><%= animal.scientific_name %></span>
                                 </a>
                                 <p class="az-meta">
-                                    <%= animal.zone_name %> ·
-                                    <%= iucnNames[animal.iucn_status].name %>
+                                    <%= animal.zone_name %>, <%= iucnNames[animal.iucn_status].name %>
                                 </p>
                             </li>
                         <% }); %>

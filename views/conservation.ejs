@@ -3,7 +3,7 @@
 
 <head>
     <%- include('partials/head') %>
-        <title>Conservation — Aquarium World</title>
+        <title>Conservation | Aquarium World</title>
 </head>
 
 <body>
@@ -11,12 +11,12 @@
 
         <main class="conservation-page">
             <h1>Conservation</h1>
-            <p class="lead">Every animal here is one that people are afraid of. That fear is
-                expensive: it is far easier to kill an animal in large numbers when the public
-                believes it is hunting them. This is what the collection actually looks like
-                once you check the assessments.</p>
+            <p class="lead">Every animal in this building is one that people are afraid of.
+                That fear has a cost, because an animal is much easier to kill in large
+                numbers when everyone believes it is hunting them. Here is what the
+                collection looks like once you check the assessments.</p>
 
-            <h2>The collection by conservation status</h2>
+            <h2>Where the collection stands</h2>
 
             <ul class="status-list">
                 <% ['CR', 'EN', 'VU', 'LC', 'DD', 'NE'].forEach(function (code) { %>
@@ -34,7 +34,7 @@
                 are listed as threatened, which means Vulnerable, Endangered or Critically
                 Endangered on the IUCN Red List. Not one of them is dangerous to a visitor here.</p>
 
-            <h2>The ones in trouble</h2>
+            <h2>The eight in trouble</h2>
 
             <ul class="at-risk-list">
                 <% atRisk.forEach(function (animal) { %>
