@@ -88,9 +88,55 @@ img {
 
 /* 3. Header and footer ==================================================== */
 
-header {
+/* Sent off screen until it receives keyboard focus, so a keyboard user can
+   jump past the navigation without it getting in anybody else's way */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10;
+    background: var(--sand);
+    color: var(--ink);
+    padding: 0.7rem 1.1rem;
+    font-weight: 600;
+    border-radius: 0 0 0.4rem 0;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* Visible to a screen reader but not on the page */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.site-header {
     background: var(--turquoise-dark);
-    padding: 1rem 1.25rem;
+    padding: 0.6rem 1.25rem 1rem;
+}
+
+/* Opening hours sit above the name, on every page */
+.header-times {
+    margin: 0 0 0.6rem;
+    color: var(--sand);
+    font-size: 0.95rem;
+}
+
+.header-times strong {
+    color: #fff;
+}
+
+.header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
 }
 
 .site-title {
@@ -101,24 +147,46 @@ header {
     letter-spacing: 0.02em;
 }
 
-header nav ul {
+/* Only needed once the links collapse, so it stays hidden on wide screens */
+.menu-toggle {
+    display: none;
+    margin-left: auto;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: transparent;
+    border: 2px solid var(--sand);
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+}
+
+.main-nav ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 1.4rem;
-    margin: 0.7rem 0 0;
+    margin: 0;
     padding: 0;
 }
 
-header nav a {
+.main-nav a {
     color: white;
     text-decoration: none;
     font-size: 0.95rem;
 }
 
-header nav a:hover,
-header nav a:focus {
+.main-nav a:hover,
+.main-nav a:focus {
     text-decoration: underline;
+}
+
+.skip-link:focus-visible,
+.menu-toggle:focus-visible,
+.main-nav a:focus-visible,
+.site-title:focus-visible {
+    outline: 3px solid var(--sand);
+    outline-offset: 3px;
 }
 
 footer {
@@ -1204,6 +1272,26 @@ form button:hover {
 
     .event-image {
         max-height: 14rem;
+    }
+
+    /* The menu button replaces the link list on narrow screens. This only
+       happens when JavaScript is running, so the links are never lost. */
+    .js-enabled .menu-toggle {
+        display: block;
+    }
+
+    .js-enabled .main-nav {
+        display: none;
+        width: 100%;
+    }
+
+    .js-enabled .main-nav.is-open {
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0.9rem;
     }
 }
 
