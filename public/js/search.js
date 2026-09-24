@@ -69,7 +69,7 @@ function showResults(matches, term) {
     item.className = 'search-item';
     item.innerHTML = `
       <a href="${match.link}">
-        <img src="${match.image}" alt="">
+        <img src="${match.image}" alt="" loading="lazy">
         <div>
           <strong>${match.title}</strong>
           <span class="scientific">${shorten(match.subtitle, 90)}</span>

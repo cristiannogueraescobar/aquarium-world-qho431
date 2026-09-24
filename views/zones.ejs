@@ -17,7 +17,7 @@
                 <% zones.forEach(zone=> { %>
                     <li class="card zone-card zone-<%= zone.danger_level %>">
                         <a href="/zones/<%= zone.slug %>">
-                            <img src="/images/zones/<%= zone.image %>" alt="">
+                            <img src="/images/zones/<%= zone.image %>" alt="" loading="lazy">
                             <div class="card-body">
                                 <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
                                 <h2>

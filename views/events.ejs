@@ -51,7 +51,7 @@
                         <% events.forEach(function (event) { %>
                             <li class="event-card<%= event.is_past ? ' is-past' : '' %>">
                                 <a href="/events/<%= event.slug %>?year=<%= selectedYear %>">
-                                    <img src="/images/events/<%= event.image %>" alt="">
+                                    <img src="/images/events/<%= event.image %>" alt="" loading="lazy">
                                     <div class="event-body">
                                         <p class="event-meta">
                                             <span class="event-tag"><%= categoryNames[event.category] %></span>

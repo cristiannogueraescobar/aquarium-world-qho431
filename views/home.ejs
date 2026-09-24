@@ -34,7 +34,7 @@
                 <% zones.forEach(zone=> { %>
                     <li class="card zone-card zone-<%= zone.danger_level %>">
                         <a href="/zones/<%= zone.slug %>">
-                            <img src="/images/zones/<%= zone.image %>" alt="">
+                            <img src="/images/zones/<%= zone.image %>" alt="" loading="lazy">
                             <div class="card-body">
                                 <p class="danger-badge">Danger <%= zone.danger_level %> of 6</p>
                                 <h3>
@@ -56,7 +56,7 @@
                     <% upcoming.forEach(function (event) { %>
                         <li class="event-card">
                             <a href="/events/<%= event.slug %>">
-                                <img src="/images/events/<%= event.image %>" alt="">
+                                <img src="/images/events/<%= event.image %>" alt="" loading="lazy">
                                 <div class="event-body">
                                     <p class="event-meta">
                                         <span class="event-tag"><%= categoryNames[event.category] %></span>

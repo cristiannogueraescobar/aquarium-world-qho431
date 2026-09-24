@@ -67,7 +67,7 @@ function showEvents(events) {
     item.className = 'event-card' + (isPast ? ' is-past' : '');
     item.innerHTML = `
       <a href="/events/${event.slug}?year=${yearSelect.value}">
-        <img src="/images/events/${event.image}" alt="">
+        <img src="/images/events/${event.image}" alt="" loading="lazy">
         <div class="event-body">
           <p class="event-meta">
             <span class="event-tag">${categoryNames[event.category]}</span>

@@ -53,7 +53,7 @@ function drawRound() {
     const item = document.createElement('li');
     item.className = 'quiz-item';
     item.innerHTML = `
-      <img src="/images/species/${animal.image}" alt="">
+      <img src="/images/species/${animal.image}" alt="" loading="lazy">
       <div class="quiz-item-text">
         <strong>${animal.common_name}</strong>
         <span class="scientific">${animal.scientific_name}</span>
@@ -112,7 +112,7 @@ function checkOrder() {
     const item = document.createElement('li');
     item.className = 'quiz-item';
     item.innerHTML = `
-      <img src="/images/species/${animal.image}" alt="">
+      <img src="/images/species/${animal.image}" alt="" loading="lazy">
       <div class="quiz-item-text">
         <strong>${animal.common_name}</strong>
         <span class="scientific">${round.reveal(animal)}</span>
