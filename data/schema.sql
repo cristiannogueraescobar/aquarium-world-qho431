@@ -43,6 +43,16 @@ CREATE TABLE experiences (
 
 CREATE INDEX idx_experiences_zone ON experiences(zone_id);
 
+DROP TABLE IF EXISTS faqs;
+
+/* Questions shown on the FAQ page, in the order the aquarium wants them */
+CREATE TABLE faqs (
+  id        INTEGER PRIMARY KEY,
+  position  INTEGER NOT NULL,
+  question  TEXT    NOT NULL,
+  answer    TEXT    NOT NULL
+);
+
 DROP TABLE IF EXISTS contact_messages;
 
 CREATE TABLE contact_messages (

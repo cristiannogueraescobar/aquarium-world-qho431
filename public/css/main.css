@@ -1035,6 +1035,23 @@ form button:hover {
     margin: 0;
 }
 
+/* FAQ, rendered from the faqs table as a description list */
+.faq-list {
+    margin: 2rem 0 3rem;
+}
+
+.faq-list dt {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 1.8rem;
+}
+
+.faq-list dd {
+    margin: 0.5rem 0 0;
+    max-width: 62ch;
+}
+
 /* 10. Events ============================================================== */
 
 /* Year and category selectors on the what's on page */

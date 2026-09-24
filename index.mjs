@@ -95,9 +95,13 @@ app.get('/species/:slug', wrap(async (request, response) => {
   response.render('species', { animal, iucnNames });
 }));
 
-app.get('/faq', (request, response) => {
-  response.render('faq');
-});
+app.get('/faq', wrap(async (request, response) => {
+  const faqs = await all(
+    'SELECT question, answer FROM faqs ORDER BY position'
+  );
+
+  response.render('faq', { faqs });
+}));
 
 // Subjects the form offers. Anything else is rejected, so the value that
 // reaches the database can never be something the visitor typed themselves.
