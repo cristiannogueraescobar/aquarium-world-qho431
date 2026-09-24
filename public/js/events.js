@@ -1,9 +1,13 @@
+// Event filters. The programme is already on the page when it loads, so this
+// script only replaces the list when a filter changes: no reload, and the page
+// still works if the script never runs.
+
+const filterForm = document.querySelector('.event-controls');
 const yearSelect = document.getElementById('year-select');
 const categorySelect = document.getElementById('category-select');
 const results = document.getElementById('event-results');
 
 const today = new Date().toISOString().slice(0, 10);
-const thisYear = String(new Date().getFullYear());
 
 const categoryNames = {
   'access': 'Behind the scenes',
@@ -21,19 +25,6 @@ function formatDate(value) {
   });
 }
 
-async function loadYears() {
-  const response = await fetch('/api/event-years');
-  const years = await response.json();
-
-  years.forEach(year => {
-    const option = document.createElement('option');
-    option.value = year;
-    option.textContent = year;
-    if (year === thisYear) option.selected = true;
-    yearSelect.appendChild(option);
-  });
-}
-
 async function loadEvents() {
   results.innerHTML = '<p>Loading the programme…</p>';
 
@@ -46,6 +37,10 @@ async function loadEvents() {
     }
 
     showEvents(await response.json());
+
+    // Keep the address bar in step, so the filtered view can be shared
+    history.replaceState(null, '',
+      `/events?year=${yearSelect.value}&category=${categorySelect.value}`);
   } catch (error) {
     results.innerHTML = '<p>Sorry, the programme could not be loaded. Please try again.</p>';
   }
@@ -87,8 +82,13 @@ function showEvents(events) {
   });
 }
 
-yearSelect.addEventListener('change', loadEvents);
-categorySelect.addEventListener('change', loadEvents);
+if (filterForm) {
+  // The submit button is only needed without JavaScript
+  filterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    loadEvents();
+  });
 
-// Fill the year selector first, then load that year's programme
-loadYears().then(loadEvents);
+  yearSelect.addEventListener('change', loadEvents);
+  categorySelect.addEventListener('change', loadEvents);
+}

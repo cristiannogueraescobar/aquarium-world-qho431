@@ -313,9 +313,46 @@ app.get('/api/event-years', wrap(async (request, response) => {
   response.json(years.map(row => row.year));
 }));
 
-app.get('/events', (request, response) => {
-  response.render('events');
-});
+app.get('/events', wrap(async (request, response) => {
+  const yearRows = await all(
+    `SELECT DISTINCT strftime('%Y', event_date) AS year
+     FROM event_dates ORDER BY year DESC`
+  );
+
+  const years = yearRows.map(row => row.year);
+  const thisYear = String(new Date().getFullYear());
+
+  let selectedYear = years[0];
+  if (years.includes(request.query.year)) selectedYear = request.query.year;
+  else if (years.includes(thisYear)) selectedYear = thisYear;
+
+  const category = request.query.category || 'all';
+  const params = [selectedYear];
+  let categoryFilter = '';
+
+  if (category !== 'all') {
+    categoryFilter = 'AND events.category = ?';
+    params.push(category);
+  }
+
+  // The same list the API returns, rendered on the server so the programme is
+  // readable before any JavaScript runs. The filters then swap it with AJAX.
+  const events = await all(
+    `SELECT events.slug, events.title, events.category, events.image,
+            COUNT(event_dates.id) AS occurrences,
+            MIN(event_dates.event_date) AS first_date,
+            CASE WHEN MAX(event_dates.event_date) < DATE('now')
+                 THEN 1 ELSE 0 END AS is_past
+     FROM events
+     JOIN event_dates ON event_dates.event_id = events.id
+     WHERE strftime('%Y', event_dates.event_date) = ? ${categoryFilter}
+     GROUP BY events.id
+     ORDER BY first_date`,
+    params
+  );
+
+  response.render('events', { years, selectedYear, category, events, categoryNames });
+}));
 
 
 // Returns the dates one event runs on in a given year, as JSON.

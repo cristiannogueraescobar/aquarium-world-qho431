@@ -14,27 +14,63 @@
             <p class="lead">Six events run every week all year. Eight more happen once a
                 year, when one of our animals does something it only does in that season.</p>
 
-            <div class="event-controls">
+            <!-- A plain GET form, so the filters still work without JavaScript.
+                 With JavaScript the button is hidden and the list is fetched instead. -->
+            <form class="event-controls" method="get" action="/events">
                 <p class="control">
                     <label for="year-select">Year</label>
-                    <select id="year-select"></select>
+                    <select id="year-select" name="year">
+                        <% years.forEach(function (year) { %>
+                            <option value="<%= year %>" <%= year === selectedYear ? 'selected' : '' %>><%= year %></option>
+                        <% }); %>
+                    </select>
                 </p>
 
                 <p class="control">
                     <label for="category-select">Type</label>
-                    <select id="category-select">
-                        <option value="all">All events</option>
-                        <option value="access">Behind the scenes</option>
-                        <option value="after-dark">After dark</option>
-                        <option value="talks">Talks</option>
-                        <option value="family">Family</option>
-                        <option value="seasonal">Seasonal</option>
+                    <select id="category-select" name="category">
+                        <% var options = [['all', 'All events'], ['access', 'Behind the scenes'],
+                                          ['after-dark', 'After dark'], ['talks', 'Talks'],
+                                          ['family', 'Family'], ['seasonal', 'Seasonal']]; %>
+                        <% options.forEach(function (option) { %>
+                            <option value="<%= option[0] %>" <%= option[0] === category ? 'selected' : '' %>><%= option[1] %></option>
+                        <% }); %>
                     </select>
                 </p>
-            </div>
+
+                <p class="control">
+                    <button type="submit" class="filter-submit">Show events</button>
+                </p>
+            </form>
 
             <div id="event-results" aria-live="polite">
-                <p>Loading the programme…</p>
+                <% if (events.length === 0) { %>
+                    <p>No events of that type in this year.</p>
+                <% } else { %>
+                    <ul class="event-list">
+                        <% events.forEach(function (event) { %>
+                            <li class="event-card<%= event.is_past ? ' is-past' : '' %>">
+                                <a href="/events/<%= event.slug %>?year=<%= selectedYear %>">
+                                    <img src="/images/events/<%= event.image %>" alt="">
+                                    <div class="event-body">
+                                        <p class="event-meta">
+                                            <span class="event-tag"><%= categoryNames[event.category] %></span>
+                                            <% if (event.is_past) { %>
+                                                <span class="event-past">Finished</span>
+                                            <% } %>
+                                        </p>
+                                        <h2><%= event.title %></h2>
+                                        <p class="event-when">
+                                            <%= event.occurrences > 1
+                                                ? 'Every week · ' + event.occurrences + ' dates'
+                                                : event.first_date %>
+                                        </p>
+                                    </div>
+                                </a>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } %>
             </div>
         </main>
 

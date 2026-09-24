@@ -1425,6 +1425,31 @@ form button:hover {
     text-align: center;
 }
 
+/* The filter button is replaced by the change handler once JavaScript runs */
+.js-enabled .filter-submit {
+    display: none;
+}
+
+.filter-submit {
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--turquoise-dark);
+    border: 0;
+    border-radius: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    cursor: pointer;
+}
+
+/* One outline style for anything focusable that has no rule of its own */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--turquoise-dark);
+    outline-offset: 2px;
+}
+
 /* Heading above each block of search results */
 .search-group {
     margin: 2rem 0 0.6rem;
