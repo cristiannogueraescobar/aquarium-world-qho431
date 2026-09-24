@@ -919,7 +919,7 @@ form button:hover {
 }
 
 .hero-text h1 {
-    font-size: 3rem;
+    font-size: clamp(2.4rem, 1.7rem + 3vw, 3.4rem);
     margin-bottom: 0.4rem;
 }
 
@@ -1186,11 +1186,6 @@ form button:hover {
     background: linear-gradient(to top, rgba(10, 30, 38, 0.85) 0%, rgba(10, 30, 38, 0.15) 60%);
 }
 
-.hero-text {
-    position: relative;
-    z-index: 1;
-}
-
 /* Some visitors ask their system to reduce animation. Everything above is
    decorative, so it is switched off rather than adapted. */
 @media (prefers-reduced-motion: reduce) {
@@ -1423,6 +1418,15 @@ form button:hover {
 
 .not-found-page {
     text-align: center;
+}
+
+/* Shown only when a browser has JavaScript turned off */
+.notice {
+    background: #fff;
+    border-left: 4px solid var(--turquoise-dark);
+    border-radius: 0.3rem;
+    padding: 0.9rem 1.1rem;
+    max-width: 48rem;
 }
 
 /* The filter button is replaced by the change handler once JavaScript runs */
