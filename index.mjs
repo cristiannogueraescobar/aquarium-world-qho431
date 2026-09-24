@@ -73,20 +73,77 @@ app.get('/faq', (request, response) => {
   response.render('faq');
 });
 
+// Subjects the form offers. Anything else is rejected, so the value that
+// reaches the database can never be something the visitor typed themselves.
+const contactSubjects = ['Visit', 'Schools', 'Animals', 'Accessibility', 'Other'];
+
+// The browser checks in contact-form.js are only there for quick feedback and
+// can be bypassed, so every rule is applied again here before anything is stored.
+function validateContact(body) {
+  const values = {
+    name: (body.name || '').trim(),
+    email: (body.email || '').trim(),
+    subject: (body.subject || '').trim(),
+    message: (body.message || '').trim()
+  };
+
+  const errors = {};
+
+  if (values.name.length < 2 || values.name.length > 80) {
+    errors.name = 'Please tell us your name, using 80 characters or fewer.';
+  }
+
+  // One @, a dot in the domain and no spaces is enough for a contact form
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(values.email) || values.email.length > 120) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (!contactSubjects.includes(values.subject)) {
+    errors.subject = 'Please choose a subject from the list.';
+  }
+
+  if (values.message.length < 10 || values.message.length > 2000) {
+    errors.message = 'Please write between 10 and 2000 characters.';
+  }
+
+  return { values, errors };
+}
+
 app.get('/contact', (request, response) => {
-  response.render('contact');
+  response.render('contact', { values: {}, errors: {} });
 });
 
 app.post('/contact', async (request, response) => {
-  const { name, email, subject, message } = request.body;
+  const { values, errors } = validateContact(request.body);
 
-  await run(
-    `INSERT INTO contact_messages (name, email, subject, message)
-     VALUES (?, ?, ?, ?)`,
-    [name, email, subject, message]
-  );
+  // Send the form back with the messages and whatever was already typed
+  if (Object.keys(errors).length > 0) {
+    response.status(400).render('contact', { values, errors });
+    return;
+  }
 
-  response.render('contact-sent', { name });
+  try {
+    // Parameterised, so the message text is never treated as SQL
+    await run(
+      `INSERT INTO contact_messages (name, email, subject, message)
+       VALUES (?, ?, ?, ?)`,
+      [values.name, values.email, values.subject, values.message]
+    );
+  } catch (error) {
+    // The visitor gets a plain message; the detail stays in the server log
+    console.error('Contact message could not be stored:', error.message);
+
+    response.status(500).render('contact', {
+      values,
+      errors: { form: 'Sorry, your message could not be sent. Please try again.' }
+    });
+
+    return;
+  }
+
+  response.render('contact-sent', { name: values.name });
 });
 
 // Returns eight random species as JSON: four for each round of the quiz

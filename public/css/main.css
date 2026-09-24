@@ -1124,6 +1124,20 @@ form button:hover {
     text-align: center;
 }
 
+/* Errors returned by the server when the form is sent back */
+.form-error {
+    background: #fff;
+    border-left: 4px solid var(--coral);
+    border-radius: 0.3rem;
+    padding: 0.8rem 1rem;
+    font-weight: 600;
+    color: var(--coral);
+}
+
+[aria-invalid="true"] {
+    border-color: var(--coral);
+}
+
 /* 11. Narrow screens ====================================================== */
 
 @media (max-width: 48rem) {
