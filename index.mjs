@@ -148,8 +148,17 @@ app.get('/contact', (request, response) => {
 app.post('/contact', wrap(async (request, response) => {
   const { values, errors } = validateContact(request.body);
 
+  // The page asks for JSON when it submits with fetch. Without JavaScript the
+  // browser sends the form normally and gets a rendered page back instead.
+  const wantsJson = (request.get('accept') || '').includes('application/json');
+
   // Send the form back with the messages and whatever was already typed
   if (Object.keys(errors).length > 0) {
+    if (wantsJson) {
+      response.status(400).json({ errors });
+      return;
+    }
+
     response.status(400).render('contact', { values, errors });
     return;
   }
@@ -165,11 +174,19 @@ app.post('/contact', wrap(async (request, response) => {
     // The visitor gets a plain message; the detail stays in the server log
     console.error('Contact message could not be stored:', error.message);
 
-    response.status(500).render('contact', {
-      values,
-      errors: { form: 'Sorry, your message could not be sent. Please try again.' }
-    });
+    const failure = { form: 'Sorry, your message could not be sent. Please try again.' };
 
+    if (wantsJson) {
+      response.status(500).json({ errors: failure });
+      return;
+    }
+
+    response.status(500).render('contact', { values, errors: failure });
+    return;
+  }
+
+  if (wantsJson) {
+    response.json({ ok: true, name: values.name });
     return;
   }
 
