@@ -14,6 +14,8 @@
             <p class="lead">Every one of the <%= total %> animals in the building, listed by
                 common name. If you remember the animal but not the room it was in, start here.</p>
 
+            <h2 class="visually-hidden">Jump to a letter</h2>
+
             <nav class="az-jump" aria-label="Jump to a letter">
                 <% letters.forEach(function (group) { %>
                     <a href="#letter-<%= group.letter %>"><%= group.letter %></a>

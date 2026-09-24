@@ -1325,6 +1325,49 @@ main>.intro p {
     }
 }
 
+/* Conservation page: counts taken from the species table */
+.conservation-page {
+    max-width: 50rem;
+}
+
+.conservation-page p {
+    max-width: 62ch;
+}
+
+.status-list,
+.at-risk-list,
+.source-list {
+    list-style: none;
+    margin: 1.2rem 0 2rem;
+    padding: 0;
+}
+
+.status-row,
+.at-risk-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.status-row strong {
+    font-size: 1.2rem;
+    min-width: 1.5rem;
+}
+
+.status-note {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.source-list li {
+    margin-bottom: 0.7rem;
+    max-width: 62ch;
+    font-size: 0.95rem;
+}
+
 /* Accessibility page: a column of prose, held to a comfortable measure */
 .accessibility-page {
     max-width: 46rem;

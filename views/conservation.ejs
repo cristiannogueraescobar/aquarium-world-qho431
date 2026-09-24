@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>Conservation — Aquarium World</title>
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="conservation-page">
+            <h1>Conservation</h1>
+            <p class="lead">Every animal here is one that people are afraid of. That fear is
+                expensive: it is far easier to kill an animal in large numbers when the public
+                believes it is hunting them. This is what the collection actually looks like
+                once you check the assessments.</p>
+
+            <h2>The collection by conservation status</h2>
+
+            <ul class="status-list">
+                <% ['CR', 'EN', 'VU', 'LC', 'DD', 'NE'].forEach(function (code) { %>
+                    <% if (byStatus[code]) { %>
+                        <li class="status-row">
+                            <span class="iucn iucn-<%= code %>"><%= iucnNames[code].name %></span>
+                            <strong><%= byStatus[code] %></strong>
+                            <span class="status-note"><%= iucnNames[code].note %></span>
+                        </li>
+                    <% } %>
+                <% }); %>
+            </ul>
+
+            <p><strong><%= threatened %> of the <%= total %> animals</strong> in this building
+                are listed as threatened, which means Vulnerable, Endangered or Critically
+                Endangered on the IUCN Red List. Not one of them is dangerous to a visitor here.</p>
+
+            <h2>The ones in trouble</h2>
+
+            <ul class="at-risk-list">
+                <% atRisk.forEach(function (animal) { %>
+                    <li>
+                        <a href="/species/<%= animal.slug %>"><%= animal.common_name %></a>
+                        <span class="iucn iucn-<%= animal.iucn_status %>"><%= iucnNames[animal.iucn_status].name %></span>
+                        <span class="status-note"><%= animal.zone_name %></span>
+                    </li>
+                <% }); %>
+            </ul>
+
+            <h2>Where the statuses come from</h2>
+            <p>The status shown on every species page is the category given by the
+                <a href="https://www.iucnredlist.org/" rel="noopener">IUCN Red List of
+                    Threatened Species</a>, which is the assessment most conservation bodies
+                work from. The categories run from Least Concern through Near Threatened,
+                Vulnerable, Endangered and Critically Endangered, and a species can also be
+                recorded as Data Deficient when there is not enough evidence to judge, or Not
+                Evaluated when no assessment has been made.</p>
+            <p>Data Deficient is not the same as safe. It usually means nobody has counted,
+                which is common for animals that live where people rarely look.</p>
+
+            <h2>What we do</h2>
+            <p>No animal in this building was taken from the wild for display. They come from
+                other aquariums, from breeding programmes, and in a few cases from rescue
+                centres that could not release them. Nothing here is fed live vertebrate prey
+                in front of visitors, and there are no touch pools anywhere on the route.</p>
+
+            <h2>Sources</h2>
+            <ul class="source-list">
+                <li>IUCN (2026) <cite>The IUCN Red List of Threatened Species</cite>.
+                    Available at: <a href="https://www.iucnredlist.org/" rel="noopener">iucnredlist.org</a></li>
+                <li>Species pages on this site follow the category recorded for each animal at
+                    the time the site was built. Assessments are revised, so the Red List entry
+                    is always the current source.</li>
+            </ul>
+        </main>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>

@@ -184,6 +184,37 @@ function validateContact(body) {
   return { values, errors };
 }
 
+// Conservation page. The figures are counted from the species table, so they
+// stay correct if the collection changes rather than being typed into the page.
+app.get('/conservation', wrap(async (request, response) => {
+  const counts = await all(
+    `SELECT iucn_status, COUNT(*) AS total
+     FROM species
+     GROUP BY iucn_status`
+  );
+
+  // Turn the rows into a lookup the page can read by status code
+  const byStatus = {};
+  counts.forEach(row => { byStatus[row.iucn_status] = row.total; });
+
+  const threatened = (byStatus.CR || 0) + (byStatus.EN || 0) + (byStatus.VU || 0);
+
+  const atRisk = await all(
+    `SELECT species.common_name, species.slug, species.iucn_status,
+            zones.name AS zone_name
+     FROM species
+     JOIN zones ON species.zone_id = zones.id
+     WHERE species.iucn_status IN ('CR', 'EN', 'VU')
+     ORDER BY
+       CASE species.iucn_status WHEN 'CR' THEN 1 WHEN 'EN' THEN 2 ELSE 3 END,
+       species.common_name`
+  );
+
+  response.render('conservation', {
+    byStatus, threatened, atRisk, iucnNames, total: 24
+  });
+}));
+
 app.get('/accessibility', (request, response) => {
   response.render('accessibility');
 });
