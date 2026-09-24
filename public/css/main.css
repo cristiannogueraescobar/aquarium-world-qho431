@@ -516,9 +516,16 @@ footer p {
     pointer-events: none;
 }
 
-.panel.is-open .panel-content {
+/* :focus-within opens the panel for a keyboard user with no JavaScript, so the
+   species summaries and their links are reachable without a mouse */
+.panel.is-open .panel-content,
+.panel:focus-within .panel-content {
     opacity: 1;
     pointer-events: auto;
+}
+
+.panel:focus-within {
+    flex: 4;
 }
 
 .panel-content .scientific {
