@@ -43,7 +43,21 @@ function wrap(handler) {
 
 app.get('/', wrap(async (request, response) => {
   const zones = await all('SELECT * FROM zones ORDER BY danger_level');
-  response.render('home', { zones });
+
+  // The next three events with a date still to come, so the home page always
+  // shows something current without the visitor going to the events page
+  const upcoming = await all(
+    `SELECT events.slug, events.title, events.category, events.image,
+            MIN(event_dates.event_date) AS next_date
+     FROM events
+     JOIN event_dates ON event_dates.event_id = events.id
+     WHERE DATE(event_dates.event_date) >= DATE('now')
+     GROUP BY events.id
+     ORDER BY next_date
+     LIMIT 3`
+  );
+
+  response.render('home', { zones, upcoming, categoryNames });
 }));
 
 app.get('/zones', wrap(async (request, response) => {

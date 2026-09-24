@@ -49,6 +49,29 @@
                     <% }) %>
             </ul>
 
+            <% if (upcoming.length > 0) { %>
+                <h2>Coming up</h2>
+
+                <ul class="event-list home-events">
+                    <% upcoming.forEach(function (event) { %>
+                        <li class="event-card">
+                            <a href="/events/<%= event.slug %>">
+                                <img src="/images/events/<%= event.image %>" alt="">
+                                <div class="event-body">
+                                    <p class="event-meta">
+                                        <span class="event-tag"><%= categoryNames[event.category] %></span>
+                                    </p>
+                                    <h3><%= event.title %></h3>
+                                    <p class="event-when">Next on <%= event.next_date %></p>
+                                </div>
+                            </a>
+                        </li>
+                    <% }); %>
+                </ul>
+
+                <p class="home-events-more"><a href="/events">See the whole programme</a></p>
+            <% } %>
+
             <section class="intro">
                 <h2>Planning a visit?</h2>
                 <p>We are open every day from 9am to 6pm. The <a href="/faq">FAQ</a> covers

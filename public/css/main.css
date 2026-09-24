@@ -1105,6 +1105,37 @@ form button:hover {
     margin: 0;
 }
 
+/* Three upcoming events on the home page, and the zone accent on a species */
+.home-events {
+    margin-bottom: 1rem;
+}
+
+.home-events .event-body h3 {
+    font-size: 1.15rem;
+    margin: 0.4rem 0 0.3rem;
+}
+
+.home-events-more {
+    margin: 0 0 3rem;
+}
+
+/* The species page carries the colour of the zone the animal lives in, so the
+   route is still readable once the visitor has clicked away from it */
+.zone-1 .species-hero { border-bottom: 6px solid var(--zone-1); }
+.zone-2 .species-hero { border-bottom: 6px solid var(--zone-2); }
+.zone-3 .species-hero { border-bottom: 6px solid var(--zone-3); }
+.zone-4 .species-hero { border-bottom: 6px solid var(--zone-4); }
+.zone-5 .species-hero { border-bottom: 6px solid var(--zone-5); }
+.zone-6 .species-hero { border-bottom: 6px solid var(--zone-6); }
+
+.species-hero-text .danger-badge {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
 /* Visual polish ============================================================ */
 
 /* Cards lift slightly and their image grows a little on hover, which makes the
