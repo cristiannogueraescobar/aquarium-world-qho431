@@ -1179,6 +1179,42 @@ form button:hover {
     color: #fff;
 }
 
+/* Species pages read like a short article, so the opening paragraph is set
+   larger and the closing link is given the weight of a control */
+.species-page .lead {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+}
+
+.species-page>p:last-child {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.species-page>p:last-child a,
+.event-breadcrumb a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--turquoise-dark);
+    border-radius: 0.4rem;
+    color: var(--turquoise-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.species-page>p:last-child a:hover,
+.event-breadcrumb a:hover {
+    background: var(--turquoise-dark);
+    color: #fff;
+}
+
+/* A little more height so the animal is not cropped to a letterbox strip */
+.species-hero {
+    min-height: 27rem;
+}
+
 /* Section rhythm: one rule instead of a margin set case by case, so every
    block of the page is separated by the same amount */
 main>h2 {
