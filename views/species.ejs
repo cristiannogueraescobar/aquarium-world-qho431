@@ -11,7 +11,9 @@
 <body class="zone-<%= animal.danger_level %>">
     <%- include('partials/header') %>
 
-        <div class="species-hero" style="background-image: url('/images/species/<%= animal.image %>')">
+        <div class="species-hero" role="img"
+            aria-label="Photograph of a <%= animal.common_name %>"
+            style="background-image: url('/images/species/<%= animal.image %>')">
             <div class="species-hero-text">
                 <p class="danger-badge">
                     <%= animal.zone_name %> · Danger <%= animal.danger_level %> of 6
