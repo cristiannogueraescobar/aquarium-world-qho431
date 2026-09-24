@@ -8,7 +8,7 @@ const thisYear = String(new Date().getFullYear());
 const categoryNames = {
   'access': 'Behind the scenes',
   'after-dark': 'After dark',
-  'talks': 'Talk',
+  'talks': 'Talks',
   'family': 'Family',
   'seasonal': 'Seasonal'
 };

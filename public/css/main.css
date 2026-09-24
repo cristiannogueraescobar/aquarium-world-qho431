@@ -24,6 +24,9 @@
     --coral: #e0674a;
     --line: #d8d2c4;
 
+    /* Display face used for headings, self-hosted so the site works offline */
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+
     /* One accent per zone, light to dark as danger rises */
     --zone-1: #7ec8c4;
     --zone-2: #1f8a95;
@@ -31,6 +34,16 @@
     --zone-4: #2a5b8f;
     --zone-5: #2b3a7a;
     --zone-6: #241d3d;
+}
+
+/* Fraunces, a variable font served from the project itself rather than from a
+   font CDN: no third-party request, and it still works with no connection.
+   Licensed under the SIL Open Font License 1.1 (see public/fonts). */
+@font-face {
+    font-family: "Fraunces";
+    src: url("/fonts/fraunces-variable.woff2") format("woff2-variations");
+    font-weight: 100 900;
+    font-display: swap;
 }
 
 /* 2. Base ================================================================= */
@@ -57,12 +70,21 @@ main {
 h1,
 h2,
 h3 {
-    line-height: 1.2;
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
     margin: 0 0 0.6rem;
 }
 
+/* clamp() scales the headings with the viewport, so they stay in proportion
+   between a narrow phone and a wide desktop without extra breakpoints */
 h1 {
-    font-size: 2.4rem;
+    font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.1rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
 }
 
 a {
@@ -192,8 +214,56 @@ img {
 footer {
     background: var(--ink);
     color: var(--sand);
-    padding: 2rem 1.25rem;
-    text-align: center;
+    padding: 2.5rem 1.25rem;
+}
+
+.footer-inner {
+    max-width: 68rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem 2rem;
+}
+
+.footer-inner h2 {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.footer-inner p {
+    margin: 0.2rem 0;
+}
+
+.footer-inner ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-inner a {
+    color: var(--sand);
+    text-decoration: none;
+}
+
+.footer-inner a:hover,
+.footer-inner a:focus {
+    text-decoration: underline;
+}
+
+.footer-inner a:focus-visible {
+    outline: 3px solid var(--sand);
+    outline-offset: 3px;
+}
+
+.footer-note {
+    max-width: 68rem;
+    margin: 2rem auto 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(244, 240, 230, 0.25);
+    font-size: 0.9rem;
 }
 
 footer p {
@@ -1033,6 +1103,81 @@ form button:hover {
 
 .experience p:last-child {
     margin: 0;
+}
+
+/* Visual polish ============================================================ */
+
+/* Cards lift slightly and their image grows a little on hover, which makes the
+   grids feel responsive to the pointer without moving the layout around */
+.card,
+.event-card,
+.experience {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 1px 2px rgba(22, 48, 58, 0.06);
+}
+
+.card:hover,
+.event-card:hover,
+.experience:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(22, 48, 58, 0.13);
+}
+
+.card img,
+.event-card img {
+    transition: transform 0.5s ease;
+}
+
+.card:hover img,
+.event-card:hover img {
+    transform: scale(1.04);
+}
+
+/* The button keeps the same hover treatment as the cards */
+.button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(22, 48, 58, 0.18);
+}
+
+/* A dark wash under the hero text, so the wording stays readable whatever is
+   in the photograph behind it */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 30, 38, 0.85) 0%, rgba(10, 30, 38, 0.15) 60%);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* Some visitors ask their system to reduce animation. Everything above is
+   decorative, so it is switched off rather than adapted. */
+@media (prefers-reduced-motion: reduce) {
+
+    .card,
+    .event-card,
+    .experience,
+    .card img,
+    .event-card img,
+    .button {
+        transition: none;
+    }
+
+    .card:hover,
+    .event-card:hover,
+    .experience:hover,
+    .card:hover img,
+    .event-card:hover img,
+    .button:hover {
+        transform: none;
+    }
 }
 
 /* FAQ, rendered from the faqs table as a description list */
