@@ -68,7 +68,13 @@ app.get('/zones/:slug', wrap(async (request, response) => {
     [zone.id]
   );
 
-  response.render('zone', { zone, species });
+  // What visitors can do in this zone: tanks, interactive screens, hands-on displays
+  const experiences = await all(
+    'SELECT name, kind, description FROM experiences WHERE zone_id = ? ORDER BY id',
+    [zone.id]
+  );
+
+  response.render('zone', { zone, species, experiences });
 }));
 
 app.get('/species/:slug', wrap(async (request, response) => {

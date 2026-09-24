@@ -999,6 +999,42 @@ form button:hover {
     letter-spacing: 0.06em;
 }
 
+/* What you can do in a zone: tanks, interactive screens, hands-on displays */
+.experience-list {
+    list-style: none;
+    margin: 0 0 3rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.2rem;
+}
+
+.experience {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--turquoise);
+    border-radius: 0.5rem;
+    padding: 1.1rem 1.3rem 1.3rem;
+}
+
+.experience-kind {
+    margin: 0;
+    color: var(--turquoise-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.experience h3 {
+    margin: 0.3rem 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.experience p:last-child {
+    margin: 0;
+}
+
 /* 10. Events ============================================================== */
 
 /* Year and category selectors on the what's on page */
@@ -1260,7 +1296,8 @@ form button:hover {
 
     /* Event cards and dates drop to a single column */
     .event-list,
-    .date-list {
+    .date-list,
+    .experience-list {
         grid-template-columns: 1fr;
     }
 

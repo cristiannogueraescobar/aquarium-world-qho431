@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS experiences;
 DROP TABLE IF EXISTS species;
 DROP TABLE IF EXISTS zones;
 
@@ -26,6 +27,21 @@ CREATE TABLE species (
   image            TEXT    NOT NULL,
   FOREIGN KEY (zone_id) REFERENCES zones(id)
 );
+
+DROP TABLE IF EXISTS experiences;
+
+/* What a visitor can actually do in each zone: tanks, interactive
+   installations and hands-on displays. One zone has many experiences. */
+CREATE TABLE experiences (
+  id           INTEGER PRIMARY KEY,
+  zone_id      INTEGER NOT NULL,
+  name         TEXT    NOT NULL,
+  kind         TEXT    NOT NULL,
+  description  TEXT    NOT NULL,
+  FOREIGN KEY (zone_id) REFERENCES zones(id)
+);
+
+CREATE INDEX idx_experiences_zone ON experiences(zone_id);
 
 DROP TABLE IF EXISTS contact_messages;
 
