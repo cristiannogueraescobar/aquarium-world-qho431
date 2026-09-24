@@ -32,21 +32,36 @@ const categoryNames = {
   'seasonal': 'Seasonal'
 };
 
-app.get('/', async (request, response) => {
+// Express 4 does not catch errors thrown inside async handlers, so every
+// async route is wrapped: a rejected promise is passed to the error handler
+// at the bottom of this file instead of stopping the server.
+function wrap(handler) {
+  return (request, response, next) => {
+    Promise.resolve(handler(request, response, next)).catch(next);
+  };
+}
+
+app.get('/', wrap(async (request, response) => {
   const zones = await all('SELECT * FROM zones ORDER BY danger_level');
   response.render('home', { zones });
-});
+}));
 
-app.get('/zones', async (request, response) => {
+app.get('/zones', wrap(async (request, response) => {
   const zones = await all('SELECT * FROM zones ORDER BY danger_level');
   response.render('zones', { zones });
-});
+}));
 
-app.get('/zones/:slug', async (request, response) => {
+app.get('/zones/:slug', wrap(async (request, response) => {
   const zone = await get(
     'SELECT * FROM zones WHERE slug = ?',
     [request.params.slug]
   );
+
+  // A slug that is not in the database gets the 404 page, not a server error
+  if (!zone) {
+    response.status(404).render('not-found');
+    return;
+  }
 
   const species = await all(
     'SELECT * FROM species WHERE zone_id = ? ORDER BY common_name',
@@ -54,9 +69,9 @@ app.get('/zones/:slug', async (request, response) => {
   );
 
   response.render('zone', { zone, species });
-});
+}));
 
-app.get('/species/:slug', async (request, response) => {
+app.get('/species/:slug', wrap(async (request, response) => {
   const animal = await get(
     `SELECT species.*, zones.name AS zone_name, zones.slug AS zone_slug,
             zones.danger_level
@@ -66,8 +81,13 @@ app.get('/species/:slug', async (request, response) => {
     [request.params.slug]
   );
 
+  if (!animal) {
+    response.status(404).render('not-found');
+    return;
+  }
+
   response.render('species', { animal, iucnNames });
-});
+}));
 
 app.get('/faq', (request, response) => {
   response.render('faq');
@@ -115,7 +135,7 @@ app.get('/contact', (request, response) => {
   response.render('contact', { values: {}, errors: {} });
 });
 
-app.post('/contact', async (request, response) => {
+app.post('/contact', wrap(async (request, response) => {
   const { values, errors } = validateContact(request.body);
 
   // Send the form back with the messages and whatever was already typed
@@ -144,10 +164,10 @@ app.post('/contact', async (request, response) => {
   }
 
   response.render('contact-sent', { name: values.name });
-});
+}));
 
 // Returns eight random species as JSON: four for each round of the quiz
-app.get('/api/quiz', async (request, response) => {
+app.get('/api/quiz', wrap(async (request, response) => {
   const animals = await all(
     `SELECT species.common_name, species.scientific_name, species.image,
             species.iucn_status, zones.name AS zone_name, zones.danger_level
@@ -158,14 +178,14 @@ app.get('/api/quiz', async (request, response) => {
   );
 
   response.json(animals);
-});
+}));
 
 app.get('/test-yourself', (request, response) => {
   response.render('test-yourself');
 });
 
 // Returns species matching a search term as JSON, used by the search page
-app.get('/api/search', async (request, response) => {
+app.get('/api/search', wrap(async (request, response) => {
   const term = `%${request.query.q || ''}%`;
 
   const results = await all(
@@ -179,7 +199,7 @@ app.get('/api/search', async (request, response) => {
   );
 
   response.json(results);
-});
+}));
 
 app.get('/search', (request, response) => {
   response.render('search');
@@ -187,7 +207,7 @@ app.get('/search', (request, response) => {
 
 // Returns the events for one year, optionally filtered by category.
 // One row per event (not per occurrence), with its next or last date.
-app.get('/api/events', async (request, response) => {
+app.get('/api/events', wrap(async (request, response) => {
   const year = request.query.year || String(new Date().getFullYear());
   const category = request.query.category || 'all';
 
@@ -214,17 +234,17 @@ app.get('/api/events', async (request, response) => {
   );
 
   response.json(events);
-});
+}));
 
 // Years that actually have events, for the year selector
-app.get('/api/event-years', async (request, response) => {
+app.get('/api/event-years', wrap(async (request, response) => {
   const years = await all(
     `SELECT DISTINCT strftime('%Y', event_date) AS year
      FROM event_dates ORDER BY year DESC`
   );
 
   response.json(years.map(row => row.year));
-});
+}));
 
 app.get('/events', (request, response) => {
   response.render('events');
@@ -233,7 +253,7 @@ app.get('/events', (request, response) => {
 
 // Returns the dates one event runs on in a given year, as JSON.
 // Each date is flagged as past or upcoming so the page can label it.
-app.get('/api/events/:slug', async (request, response) => {
+app.get('/api/events/:slug', wrap(async (request, response) => {
   const year = request.query.year || String(new Date().getFullYear());
 
   const dates = await all(
@@ -248,11 +268,11 @@ app.get('/api/events/:slug', async (request, response) => {
   );
 
   response.json(dates);
-});
+}));
 
 // Event detail page. The event itself is rendered on the server, and the
 // list of dates is reloaded with AJAX when the visitor changes the year.
-app.get('/events/:slug', async (request, response) => {
+app.get('/events/:slug', wrap(async (request, response) => {
   const slug = request.params.slug;
 
   const event = await get(
@@ -292,6 +312,18 @@ app.get('/events/:slug', async (request, response) => {
   response.render('event', {
     event, years, selectedYear, dates, categoryNames
   });
+}));
+
+// Any address that matches none of the routes above
+app.use((request, response) => {
+  response.status(404).render('not-found');
+});
+
+// Last line of defence: an unexpected error is logged on the server and the
+// visitor gets a plain page instead of a stack trace
+app.use((error, request, response, next) => {
+  console.error('Unhandled error:', error.message);
+  response.status(500).render('server-error');
 });
 
 app.listen(PORT, () => {
